@@ -63,6 +63,23 @@ def _default_settings():
         "auto_create_dir": True,
     }
 
+def _upgrade_legacy_settings_dict(raw: dict) -> bool:
+    """将旧版默认路径字段（文书快下 / 法库快下）平滑升级为 ~/智库快下/... 规范路径，返回是否有修改。"""
+    changed = False
+    rules = (
+        ("download_dir", ("文书快下/downloads", "法库快下/诉讼案例"), "~/智库快下/诉讼案例"),
+        ("laws_download_dir", ("文书下载/laws", "法库快下/法律法规"), "~/智库快下/法律法规"),
+        ("db_path", (".faku-dl/faku.db", ".wenshu-dl/wenshu.db"), "~/.zhiku-dl/zhiku.db"),
+        ("config_path", (".faku-dl/config.json", ".wenshu-dl/config.json"), "~/.zhiku-dl/config.json"),
+    )
+    for k, old_suffixes, new_val in rules:
+        v = str(raw.get(k, "")).replace("\\", "/")
+        if any(v.endswith(s) for s in old_suffixes):
+            raw[k] = new_val
+            changed = True
+    return changed
+
+
 def _migrate_legacy_files():
     """首次迁移：把旧 ~/.faku-dl/、~/.wenshu-dl/ 或 ~/.benchbot/ 的数据平滑迁移到 ~/.zhiku-dl/"""
     legacy_dirs = (Path.home() / ".faku-dl", Path.home() / ".wenshu-dl", Path.home() / ".benchbot", BASE)
@@ -84,6 +101,13 @@ def _migrate_legacy_files():
     for fname in ("config.json", "settings.json"):
         target = HOME_APP_DIR / fname
         if target.exists():
+            if fname == "settings.json":
+                try:
+                    raw = json.loads(target.read_text(encoding="utf-8"))
+                    if isinstance(raw, dict) and _upgrade_legacy_settings_dict(raw):
+                        target.write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
+                except Exception:
+                    pass
             continue
         for src_dir in legacy_dirs:
             legacy = src_dir / fname
@@ -92,13 +116,7 @@ def _migrate_legacy_files():
                     if fname == "settings.json":
                         raw = json.loads(legacy.read_text(encoding="utf-8"))
                         if isinstance(raw, dict):
-                            for k, old_suffixes, new_val in (
-                                ("db_path", (".faku-dl/faku.db", ".wenshu-dl/wenshu.db"), "~/.zhiku-dl/zhiku.db"),
-                                ("config_path", (".faku-dl/config.json", ".wenshu-dl/config.json"), "~/.zhiku-dl/config.json"),
-                            ):
-                                v = str(raw.get(k, ""))
-                                if any(v.endswith(s) for s in old_suffixes):
-                                    raw[k] = new_val
+                            _upgrade_legacy_settings_dict(raw)
                             target.write_text(json.dumps(raw, ensure_ascii=False, indent=2), encoding="utf-8")
                             break
                     shutil.copy2(legacy, target)
