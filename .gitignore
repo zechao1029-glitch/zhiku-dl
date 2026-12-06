@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Environments
+.venv/
+
+# User / Runtime Data (stored under ~/.zhiku-dl and ~/智库快下 by default)
+settings.json
+config.json
+zhiku.db*
+wenshu.db*
+downloads/
+logs/
+*.doc
+*.jsonl
+
+# OS
+.DS_Store
