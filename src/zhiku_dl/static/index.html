@@ -4,49 +4,56 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>智库快下 · 多源公开资料批量下载中心</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%234f46e5' width='100' height='100' rx='18'/><text x='50' y='68' font-size='56' font-family='Arial' fill='white' text-anchor='middle'>智</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%231677ff' width='100' height='100' rx='18'/><text x='50' y='68' font-size='56' font-family='Arial' fill='white' text-anchor='middle'>智</text></svg>">
 <style>
+/* ===== Ant Design 5.x Design Tokens ===== */
 :root {
-  --bg:#f4f6fb; --surface:#ffffff; --surface-alt:#f7f8fc; --surface-hover:#eef0f7;
-  --border:#e5e8f2; --border-strong:#cfd3e4;
-  --text:#1a1c26; --text-muted:#5d6174; --text-faint:#8a8fa6;
-  --primary:#4f46e5; --primary-hover:#4338ca; --primary-bg:#eef2ff;
-  --success:#10b981; --success-bg:#ecfdf5;
-  --warning:#f59e0b; --warning-bg:#fffbeb;
-  --danger:#ef4444; --danger-bg:#fef2f2;
-  --info:#3b82f6; --info-bg:#eff6ff;
-  --ring:rgba(79,70,229,.3); --radius:10px;
-  --shadow-sm:0 1px 2px rgba(15,23,42,.05);
-  --shadow:0 1px 3px rgba(15,23,42,.07);
-  --shadow-lg:0 10px 20px -10px rgba(15,23,42,.12);
-  --sidebar-w:220px; --topbar-h:58px;
+  --bg:#f5f5f5; --surface:#ffffff; --surface-alt:#fafafa; --surface-hover:#f5f5f5;
+  --border:#f0f0f0; --border-strong:#d9d9d9;
+  --text:rgba(0,0,0,.88); --text-muted:rgba(0,0,0,.65); --text-faint:rgba(0,0,0,.45);
+  --primary:#1677ff; --primary-hover:#4096ff; --primary-bg:#e6f4ff;
+  --success:#52c41a; --success-bg:#f6ffed;
+  --warning:#faad14; --warning-bg:#fffbe6;
+  --danger:#ff4d4f; --danger-bg:#fff2f0;
+  --info:#1677ff; --info-bg:#e6f4ff;
+  --ring:rgba(5,145,255,.12); --radius:8px;
+  --shadow-sm:0 1px 2px 0 rgba(0,0,0,.03),0 1px 6px -1px rgba(0,0,0,.02),0 2px 4px 0 rgba(0,0,0,.02);
+  --shadow:0 1px 2px 0 rgba(0,0,0,.03),0 1px 6px -1px rgba(0,0,0,.02);
+  --shadow-lg:0 6px 16px 0 rgba(0,0,0,.08),0 3px 6px -4px rgba(0,0,0,.12),0 9px 28px 8px rgba(0,0,0,.05);
+  --sidebar-w:224px; --topbar-h:56px;
 }
 [data-theme="dark"]{
-  --bg:#0e1017; --surface:#181a24; --surface-alt:#1c1f2b; --surface-hover:#242736;
-  --border:#2b2e3d; --border-strong:#3b3f52;
-  --text:#e4e6f0; --text-muted:#a0a4bb; --text-faint:#6e7390;
-  --primary:#818cf8; --primary-hover:#a5b4fc; --primary-bg:#2a2e4d;
+  --bg:#000000; --surface:#141414; --surface-alt:#1f1f1f; --surface-hover:#262626;
+  --border:#303030; --border-strong:#424242;
+  --text:rgba(255,255,255,.85); --text-muted:rgba(255,255,255,.65); --text-faint:rgba(255,255,255,.45);
+  --primary:#1668dc; --primary-hover:#3c89e8; --primary-bg:#111a2c;
+  --success:#49aa19; --success-bg:#162312;
+  --warning:#d89614; --warning-bg:#2b2111;
+  --danger:#d32029; --danger-bg:#2a1215;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;font-size:14px;line-height:1.5714;-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
 ::selection{background:var(--primary);color:#fff}
 
-/* ===== Layout ===== */
+/* ===== Ant Design ProLayout ===== */
 .app{display:flex;height:100vh;overflow:hidden}
 .sidebar{width:var(--sidebar-w);flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column}
-.brand{height:var(--topbar-h);padding:0 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
-.brand-logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#4f46e5,#7c3aed);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;flex-shrink:0}
-.brand-name{font-weight:600;font-size:14px}
+.brand{height:var(--topbar-h);padding:0 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+.brand-logo{width:32px;height:32px;border-radius:6px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:17px;flex-shrink:0;box-shadow:0 2px 6px rgba(22,119,255,.3)}
+.brand-name{font-weight:600;font-size:15px;letter-spacing:.2px}
 .brand-sub{font-size:11px;color:var(--text-faint)}
-.nav{flex:1;padding:10px 10px;display:flex;flex-direction:column;gap:2px}
-.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;color:var(--text-muted);cursor:pointer;transition:.15s;user-select:none}
-.nav-item:hover{background:var(--surface-hover);color:var(--text)}
+.nav{flex:1;padding:8px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+.nav-item{display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;border-radius:8px;color:var(--text);cursor:pointer;transition:background .2s,color .2s;user-select:none;font-size:14px}
+.nav-item:hover{background:rgba(0,0,0,.04)}
+[data-theme="dark"] .nav-item:hover{background:rgba(255,255,255,.06)}
 .nav-item.active{background:var(--primary-bg);color:var(--primary);font-weight:500}
-.nav-icon{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center}
-.sidebar-foot{padding:12px;border-top:1px solid var(--border);font-size:11px;color:var(--text-faint);text-align:center}
+.nav-icon{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-group{padding:12px 16px 4px;font-size:11px;font-weight:500;color:var(--text-faint);letter-spacing:.3px}
+.nav-divider{height:1px;background:var(--border);margin:8px 16px}
+.sidebar-foot{padding:10px 12px;border-top:1px solid var(--border);font-size:12px;color:var(--text-faint);text-align:center}
 
-.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
 .topbar{height:var(--topbar-h);padding:0 24px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
 .topbar-title{font-size:15px;font-weight:600}
 .topbar-right{display:flex;align-items:center;gap:14px}
@@ -97,9 +104,44 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
 @media(max-width:1100px){.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.form-grid{grid-template-columns:1fr}}
 .form-label{display:flex;align-items:center;gap:6px;min-height:20px;font-size:12px;font-weight:500;margin-bottom:6px;color:var(--text-muted)}
-.form-input,.form-textarea,.form-select{width:100%;height:38px;padding:0 12px;font-size:13px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text);transition:.15s;outline:none;font-variant-numeric:tabular-nums}
-.form-textarea{height:auto;padding:9px 12px;font-family:'SF Mono','Menlo',monospace;font-size:12px;resize:vertical;min-height:70px}
-.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)}
+.form-input,.form-textarea,.form-select{width:100%;height:32px;padding:4px 11px;font-size:14px;border:1px solid var(--border-strong);border-radius:6px;background:var(--surface);color:var(--text);transition:all .2s;outline:none;font-variant-numeric:tabular-nums}
+.form-select{appearance:none;-webkit-appearance:none;padding-right:28px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238c8c8c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.form-textarea{height:auto;padding:8px 11px;font-family:'SF Mono','Menlo',monospace;font-size:13px;resize:vertical;min-height:70px}
+.form-input:hover,.form-textarea:hover,.form-select:hover{border-color:var(--primary-hover)}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--primary);box-shadow:0 0 0 2px var(--ring)}
+input[type=date].form-input{padding:2px 10px;font-size:13px}
+
+/* ===== Ant Design Pro Layout & Components ===== */
+.ant-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.ant-card-head-title{font-size:15px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap}
+.ant-card-head-sub{font-size:12px;font-weight:400;color:var(--text-faint)}
+.ant-filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 16px;align-items:end}
+@media(max-width:1100px){.ant-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.ant-filter-grid{grid-template-columns:1fr}}
+.ant-filter-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);flex-wrap:wrap}
+.ant-tabs-nav{display:flex;align-items:center;gap:24px;border-bottom:1px solid var(--border);margin-bottom:16px;padding:0 2px;overflow-x:auto;scrollbar-width:none}
+.ant-tabs-nav::-webkit-scrollbar{display:none}
+.ant-tab-btn{position:relative;padding:10px 2px;font-size:14px;font-weight:400;color:var(--text-muted);background:transparent;border:none;cursor:pointer;transition:color .2s;white-space:nowrap;flex-shrink:0}
+.ant-tab-btn:hover{color:var(--primary)}
+.ant-tab-btn.active{color:var(--primary);font-weight:500}
+.ant-tab-btn.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--primary);border-radius:2px}
+.ant-segmented{display:inline-flex;align-items:center;padding:3px;border-radius:6px;background:var(--bg);border:1px solid var(--border);gap:2px}
+.ant-seg-item{height:28px;padding:0 14px;border-radius:4px;border:none;background:transparent;color:var(--text-muted);font-size:13px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.ant-seg-item:hover{color:var(--text)}
+.ant-seg-item.active{background:var(--surface);color:var(--text);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.ant-tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;font-size:12px;border:1px solid var(--border-strong);background:var(--surface-alt);color:var(--text-muted);white-space:nowrap}
+.ant-tag-blue{background:var(--primary-bg);border-color:#91caff;color:var(--primary)}
+.ant-tag-green{background:var(--success-bg);border-color:#b7eb8f;color:var(--success)}
+.ant-tag-red{background:var(--danger-bg);border-color:#ffa39e;color:var(--danger)}
+.ant-pack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:960px){.ant-pack-grid{grid-template-columns:1fr}}
+.ant-pack-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--border);border-radius:8px;background:var(--surface-alt);transition:all .2s}
+.ant-pack-card:hover{border-color:var(--primary-hover);background:var(--surface);box-shadow:var(--shadow-sm)}
+.ant-pack-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:2px}
+.ant-pack-desc{font-size:12px;color:var(--text-faint)}
+.ant-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.ant-toolbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ant-toolbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .form-hint{font-size:11px;color:var(--text-faint);margin-top:4px}
 .form-date-bar{margin-top:14px;padding-top:14px;border-top:1px dashed var(--border)}
 .form-date-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -113,19 +155,19 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
 .curl-box{background:#0d1117;color:#c9d1d9;font-family:'SF Mono','Menlo',monospace;font-size:12px;line-height:1.6;padding:12px;border-radius:8px;width:100%;min-height:80px;border:1px solid #30363d}
 .curl-box:focus{outline:none;border-color:#58a6ff;box-shadow:0 0 0 3px rgba(88,166,255,.2)}
 
-/* ===== Buttons ===== */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 18px;border-radius:8px;border:1px solid transparent;font-size:13px;font-weight:500;cursor:pointer;transition:.15s;white-space:nowrap}
-.btn svg{width:16px;height:16px}
-.btn-primary{background:var(--primary);color:#fff}
+/* ===== Ant Design Buttons ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 15px;border-radius:6px;border:1px solid transparent;font-size:14px;font-weight:400;cursor:pointer;transition:all .2s cubic-bezier(.645,.045,.355,1);white-space:nowrap}
+.btn svg{width:15px;height:15px}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 2px 0 rgba(5,145,255,.1)}
 .btn-primary:hover{background:var(--primary-hover)}
-.btn-primary:disabled{background:var(--border-strong);cursor:not-allowed}
-.btn-secondary{background:var(--surface);color:var(--text);border-color:var(--border-strong)}
-.btn-secondary:hover{background:var(--surface-hover)}
+.btn-primary:disabled{background:var(--border-strong);box-shadow:none;cursor:not-allowed}
+.btn-secondary{background:var(--surface);color:var(--text);border-color:var(--border-strong);box-shadow:0 2px 0 rgba(0,0,0,.02)}
+.btn-secondary:hover{color:var(--primary-hover);border-color:var(--primary-hover)}
 .btn-ghost{background:transparent;color:var(--text-muted)}
-.btn-ghost:hover{background:var(--surface-hover);color:var(--text)}
-.btn-danger{background:var(--danger-bg);color:var(--danger);border-color:rgba(239,68,68,.3)}
-.btn-danger:hover{background:rgba(239,68,68,.12)}
-.btn-sm{height:30px;padding:0 12px;font-size:12px;border-radius:6px}
+.btn-ghost:hover{background:rgba(0,0,0,.04);color:var(--text)}
+.btn-danger{background:var(--surface);color:var(--danger);border-color:var(--danger)}
+.btn-danger:hover{color:#ff7875;border-color:#ff7875;background:var(--danger-bg)}
+.btn-sm{height:28px;padding:0 10px;font-size:13px;border-radius:6px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 
 /* ===== Search Results ===== */
@@ -137,7 +179,7 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
 .kw-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:var(--text-faint);cursor:pointer;font-size:12px;width:18px;height:18px;border-radius:50%;display:none;align-items:center;justify-content:center}
 .kw-clear:hover{background:var(--surface-hover);color:var(--text)}
 .kw-input-box.has-val .kw-clear{display:flex}
-.kw-tips-btn{height:38px;padding:0 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface-alt);color:var(--primary);font-size:12px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex-shrink:0;transition:.15s}
+.kw-tips-btn{height:32px;padding:0 10px;border:1px solid var(--border-strong);border-radius:6px;background:var(--surface-alt);color:var(--primary);font-size:12px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex-shrink:0;transition:.15s}
 .kw-tips-btn:hover,.kw-tips-btn.active{border-color:var(--primary);background:var(--primary-bg)}
 .kw-tips-pop{position:absolute;z-index:150;left:0;top:calc(100% + 6px);width:min(460px, 88vw);background:var(--surface);border:1px solid var(--border-strong);border-radius:10px;box-shadow:0 14px 36px rgba(15,23,42,.16);display:none;padding:12px}
 .kw-tips-pop.show{display:block;animation:toastIn .15s ease}
@@ -147,20 +189,34 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
 .kw-cand:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-bg)}
 .kw-cand.active{border-color:var(--primary);background:var(--primary);color:#fff;font-weight:500}
 .kw-cand .kc{font-size:11px;opacity:.7;font-variant-numeric:tabular-nums}
-.results-wrap{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;min-width:0}
-table.data{width:100%;border-collapse:collapse;font-size:13px}
-table.data th,table.data td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}
-table.data th{background:var(--surface-alt);color:var(--text-muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.results-wrap{border:1px solid var(--border);border-radius:var(--radius);overflow-x:auto;overflow-y:hidden;min-width:0;width:100%;-webkit-overflow-scrolling:touch}
+.results-wrap::-webkit-scrollbar{height:8px}
+.results-wrap::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:4px}
+.results-wrap::-webkit-scrollbar-track{background:transparent}
+table.data{width:100%;border-collapse:collapse;font-size:14px}
+table.data th,table.data td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+table.data th{position:relative;background:var(--surface-alt);color:var(--text);font-weight:600;font-size:13px}
+table.data th:not(:last-child)::after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:1.2em;background:var(--border-strong);opacity:.55}
 table.data tr:hover td{background:var(--surface-hover)}
-table.data td.title{font-weight:500;max-width:380px}
-table.data td.title .t{color:var(--text-faint);font-size:11px;display:block;margin-top:2px;font-weight:400}
-table.data td.check{width:36px;text-align:center}
+table.data a{color:var(--primary);text-decoration:none;transition:color .2s}
+table.data a:hover{color:var(--primary-hover);text-decoration:underline}
+table.data td:not([colspan]):not(.col-free):not(.check){max-width:260px;overflow:hidden;text-overflow:ellipsis}
+table.data td.col-title,table.data td.title{font-weight:500;min-width:240px;max-width:clamp(240px,38vw,640px)}
+table.data td.col-wide{min-width:140px;max-width:340px}
+table.data td.col-free{max-width:none;overflow:visible}
+table.data td[colspan]{white-space:normal;max-width:none;overflow:visible}
+table.data td.title .t{color:var(--text-faint);font-size:11px;display:block;margin-top:2px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.td-ellip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+table.data td.check{width:40px;text-align:center;max-width:none;overflow:visible}
 .downloaded-tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:600;background:var(--success-bg);color:var(--success)}
 .empty-tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;background:var(--surface-hover);color:var(--text-faint)}
 .failed-tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:600;background:var(--danger-bg);color:var(--danger)}
 .pending-tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:500;background:var(--warning-bg);color:var(--warning)}
-.err-reason{font-size:11px;color:var(--danger);line-height:1.4;margin-top:4px;max-width:240px;white-space:normal;word-break:break-word}
+.err-reason{font-size:11px;color:var(--danger);line-height:1.4;margin-top:4px;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .err-reason.muted{color:var(--text-muted)}
+.ant-tooltip{position:fixed;z-index:4000;max-width:480px;padding:7px 11px;border-radius:6px;background:rgba(0,0,0,.86);color:#fff;font-size:12.5px;line-height:1.55;word-break:break-word;box-shadow:0 6px 16px rgba(0,0,0,.22);pointer-events:none;opacity:0;transition:opacity .12s ease}
+.ant-tooltip.show{opacity:1}
+[data-theme="dark"] .ant-tooltip{background:#2b2b2b;border:1px solid var(--border-strong)}
 
 input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--primary)}
 
@@ -173,7 +229,7 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--pr
 .pg-jump{display:inline-flex;align-items:center;gap:4px;margin-left:6px;font-size:12px;color:var(--text-muted)}
 .pg-jump input{width:54px;height:32px;padding:0 6px;border:1px solid var(--border-strong);border-radius:6px;background:var(--surface);color:var(--text);text-align:center;font-size:12px;outline:none}
 .pg-jump input:focus{border-color:var(--primary)}
-.pg-size-select{height:32px;padding:0 10px;border:1px solid var(--border-strong);border-radius:6px;background:var(--surface);color:var(--text);font-size:12px;cursor:pointer;outline:none;transition:.15s}
+.pg-size-select{height:32px;padding:0 28px 0 10px;border:1px solid var(--border-strong);border-radius:6px;background:var(--surface);color:var(--text);font-size:13px;cursor:pointer;outline:none;transition:.15s;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238c8c8c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center}
 .pg-size-select:hover{border-color:var(--primary)}
 .pg-size-select:focus{border-color:var(--primary);box-shadow:0 0 0 2px var(--ring)}
 
@@ -191,7 +247,7 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--pr
 .progress-row .v{font-weight:500;font-variant-numeric:tabular-nums}
 
 /* ===== Log ===== */
-.log-box{background:#0d1117;color:#c9d1d9;border-radius:8px;font-family:'SF Mono','Menlo',monospace;font-size:12px;line-height:1.6;padding:12px;height:280px;overflow-y:auto}
+.log-box{background:#0d1117;color:#c9d1d9;border:1px solid var(--border);border-radius:6px;font-family:'SF Mono','Menlo',monospace;font-size:12px;line-height:1.6;padding:12px;height:480px;min-height:320px;resize:vertical;overflow-y:auto}
 .log-box .t{color:#6e7681;margin-right:8px}
 .lvl-info{color:#58a6ff}.lvl-warn{color:#d29922}.lvl-error{color:#f85149}.lvl-success{color:#3fb950}
 
@@ -236,7 +292,7 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--pr
 
 /* ===== Modern Select 组件 ===== */
 .ms{position:relative;width:100%}
-.ms .ms-box{display:flex;align-items:center;gap:6px;width:100%;height:38px;padding:0 10px 0 12px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text);cursor:pointer;transition:.15s;user-select:none}
+.ms .ms-box{display:flex;align-items:center;gap:6px;width:100%;height:32px;padding:0 10px 0 11px;border:1px solid var(--border-strong);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer;transition:.15s;user-select:none}
 .ms .ms-box:hover{border-color:var(--primary)}
 .ms .ms-box.open{border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)}
 .ms .ms-box.disabled{background:var(--surface-alt);opacity:.72;cursor:not-allowed}
@@ -353,6 +409,7 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--pr
       </div>
     </div>
     <nav class="nav">
+      <div class="nav-group">公开资源下载</div>
       <div class="nav-item" data-tab="search">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         诉讼案例下载
@@ -361,9 +418,31 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--pr
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         法律法规下载
       </div>
+      <div class="nav-item" data-tab="cninfo">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+        上市公司公告
+      </div>
+      <div class="nav-item" data-tab="standards">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        财会与评估准则
+      </div>
+      <div class="nav-item" data-tab="regulators">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        证监会与交易所
+      </div>
+      <div class="nav-item" data-tab="patents">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.18V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09c-.74-.02-1.25.4-1.51 1z"/></svg>
+        专利与知识产权
+      </div>
+      <div class="nav-divider"></div>
+      <div class="nav-group">工作台与系统</div>
+      <div class="nav-item" data-tab="sync">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        常用检索收藏
+      </div>
       <div class="nav-item" data-tab="dashboard">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
-        实时监控
+        下载实时进度
       </div>
       <div class="nav-item" data-tab="files">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
@@ -382,6 +461,10 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--pr
     <header class="topbar">
       <div class="topbar-title" id="topTitle">诉讼案例下载</div>
       <div class="topbar-right">
+        <button class="btn btn-secondary btn-sm" onclick="openQuickSave()" title="粘贴单个官网公告链接，自动清洗保存为 Markdown + A4 PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          网址快捷保存
+        </button>
         <span style="font-size:12px;color:var(--text-muted)"><span class="status-dot idle"></span><span id="statusTxt">空闲</span></span>
         <button class="icon-btn" id="themeBtn" title="切换主题">
           <svg id="iSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -406,18 +489,17 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--pr
             <span style="color:var(--border-strong);font-size:12px">|</span>
             <div style="font-size:12px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:420px" id="filterSummary">条件：最高法院 · 2020-01-01 起</div>
             <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
-              <button class="btn btn-secondary btn-sm" onclick="showAuthDetails()" id="authBtn">🔑 更换认证</button>
-              <button class="btn btn-primary btn-sm" onclick="toggleSearchForm()" id="toggleFormBtn">🔎 展开搜索条件 ▼</button>
+              <button class="btn btn-secondary btn-sm" onclick="showAuthDetails()" id="authBtn">更换认证</button>
+              <button class="btn btn-primary btn-sm" onclick="toggleSearchForm()" id="toggleFormBtn">展开搜索条件 ▼</button>
             </div>
           </div>
         </div>
 
         <!-- 认证详情（折叠，点"更换认证"展开）-->
         <div class="card" id="authCard" style="display:none">
-          <div class="card-title">🔑 更换认证信息
-            <span style="margin-left:auto">
-              <button class="btn btn-ghost btn-sm" onclick="showAuthDetails(false)">收起 ✕</button>
-            </span>
+          <div class="ant-card-head">
+            <div class="ant-card-head-title">更换认证信息</div>
+            <button class="btn btn-ghost btn-sm" onclick="showAuthDetails(false)">收起</button>
           </div>
 
           <details style="margin-bottom:14px">
@@ -571,8 +653,8 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--pr
         <!-- Results -->
         <div class="card" id="resultsCard">
           <div id="searchAlert" style="display:none;margin-bottom:12px;padding:10px 14px;border-radius:8px;font-size:13px;border:1px solid var(--border)"></div>
-          <div id="emptyState" style="padding:60px 20px;text-align:center;color:var(--text-muted)">
-            <div style="font-size:48px;opacity:.3;margin-bottom:12px">🔎</div>
+          <div id="emptyState" class="empty-state" style="padding:60px 20px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <div style="font-size:15px;font-weight:500;color:var(--text)">点右上角「展开搜索条件」填写条件后搜索</div>
             <div style="font-size:12px;margin-top:6px">支持按案例条件一键全量批量下载，无需逐页勾选</div>
           </div>
@@ -599,7 +681,7 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--pr
               <thead>
                 <tr>
                   <th class="check"><input type="checkbox" id="theadSelectAll" onchange="toggleAll(this.checked)" title="全选本页"></th>
-                  <th style="width:40%">案件名称</th>
+                  <th>案件名称</th>
                   <th>审理法院</th>
                   <th>案号</th>
                   <th>裁判日期</th>
@@ -624,63 +706,55 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--pr
         </div>
       </div>
 
-      <!-- ===== DASHBOARD ===== -->
+      <!-- ===== DASHBOARD (统一实时监控) ===== -->
       <div class="page" id="page-dashboard">
         <div class="grid-4" style="margin-bottom:16px">
-          <div class="stat primary"><div class="lbl">🗄️ 已下载总数</div><div class="v" id="dbDone">0</div><div class="sub" id="dbSize">0 MB</div></div>
-          <div class="stat success"><div class="lbl">✅ 本次任务</div><div class="v"><span id="stDone">0</span> / <span id="stTarget">0</span></div><div class="sub" id="stElapsed">- 已用时</div></div>
-          <div class="stat info"><div class="lbl">⚡ 速率</div><div class="v" id="stSpeed">0</div><div class="sub">条/分钟</div></div>
-          <div class="stat warning"><div class="lbl">⏳ 剩余</div><div class="v" id="stEta">-</div><div class="sub">预计完成</div></div>
+          <div class="stat primary"><div class="lbl">运行中通道</div><div class="v" id="uniRunning">0</div><div class="sub" id="uniSubStatus">全部空闲</div></div>
+          <div class="stat success"><div class="lbl">当前已下载</div><div class="v" id="uniDone">0</div><div class="sub" id="uniSkipped">已跳过 0 条重复</div></div>
+          <div class="stat info"><div class="lbl">排队中任务</div><div class="v" id="uniQueued">0</div><div class="sub">自动按序执行</div></div>
+          <div class="stat warning"><div class="lbl">本次失败</div><div class="v" id="uniFailed" style="color:var(--danger)">0</div><div class="sub">可在文件管理查看原因</div></div>
         </div>
 
-        <div class="grid-2" style="margin-bottom:16px">
-          <div class="card">
-            <div class="card-title">任务进度</div>
-            <div style="display:flex;gap:24px;align-items:center">
-              <div class="progress-ring">
-                <svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="65"/><circle class="fg" id="ringFg" cx="75" cy="75" r="65" stroke-dasharray="408.4" stroke-dashoffset="408.4"/></svg>
-                <div class="center"><div class="pct" id="ringPct">0%</div><div class="lbl">完成率</div></div>
-              </div>
-              <div class="progress-info">
-                <div class="progress-row"><span class="k">当前页</span><span class="v" id="vPage">-</span></div>
-                <div class="progress-row"><span class="k">本次关键词</span><span class="v" id="vKw">-</span></div>
-                <div class="progress-row"><span class="k">已跳过（之前下过）</span><span class="v" id="vSkip">0</span></div>
-                <div class="progress-row"><span class="k">已跳过（需认证）</span><span class="v" id="vAuth">0</span></div>
-                <div class="progress-row"><span class="k">失败</span><span class="v" style="color:var(--danger)" id="vFail">0</span></div>
-                <div class="progress-row"><span class="k">当前文件</span><span class="v" style="font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" id="vTitle">—</span></div>
-              </div>
-            </div>
-            <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
-              <button class="btn btn-secondary btn-sm" onclick="showTab('search')" style="height:34px">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>新建任务
-              </button>
-              <button class="btn btn-secondary btn-sm" id="btnPause" onclick="api('pause')" disabled style="height:34px">⏸ 暂停</button>
-              <button class="btn btn-primary btn-sm" id="btnResume" onclick="api('resume')" disabled style="height:34px">▶ 继续</button>
-              <button class="btn btn-danger btn-sm" id="btnStop" onclick="api('stop')" disabled style="height:34px">■ 停止</button>
-            </div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="ant-card-head">
+            <div class="ant-card-head-title">全站下载任务总览 <span class="ant-card-head-sub">按业务板块统一展示正在运行、已完成与排队中的任务</span></div>
           </div>
-
-          <div class="card">
-            <div class="card-title">速率曲线 <span class="meta">过去 2 分钟</span><span class="meta" id="chartNow" style="margin-left:auto;color:var(--primary);font-weight:500"></span></div>
-            <div class="chart" id="spChart"><div class="chart-empty">等待下载数据...</div></div>
+          <div class="results-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>所属板块</th>
+                  <th>任务名称 / 当前文件</th>
+                  <th style="min-width:190px">进度</th>
+                  <th>速率 / 剩余</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="uniTaskTbody">
+                <tr><td colspan="5" style="text-align:center;padding:28px;color:var(--text-faint)">当前暂无下载任务，可在左侧任意板块发起下载</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title">任务队列与记录
-            <span class="meta" id="queueSummary">当前空闲</span>
-            <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="clearQueueHistory()">清空记录</button>
+          <div class="ant-card-head">
+            <div class="ant-card-head-title">统一实时日志 <span class="ant-card-head-sub">支持按业务板块过滤实时执行输出</span></div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <select class="form-select" id="uniLogFilter" style="width:160px" onchange="_setHashQuery({log:this.value==='all'?'':this.value});renderUnifiedDashboard()">
+                <option value="all">全部板块日志</option>
+                <option value="cases">诉讼案例</option>
+                <option value="laws">法律法规</option>
+                <option value="cninfo">上市公司公告</option>
+                <option value="standards">财会与评估准则</option>
+                <option value="regulators">证监会与交易所</option>
+                <option value="patents">专利与知识产权</option>
+                <option value="sync">常用检索收藏</option>
+              </select>
+              <button class="btn btn-secondary" onclick="clearAllLogs()">清空日志</button>
+            </div>
           </div>
-          <div class="q-list" id="queueList">
-            <div style="font-size:12px;color:var(--text-faint);padding:8px 0">暂无任务，可在「搜索下载」中添加多个任务自动排队执行</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">实时日志
-            <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="document.getElementById('logBox').innerHTML='';fetch('/api/clear_logs',{method:'POST'})">清空</button>
-          </div>
-          <div class="log-box" id="logBox"></div>
+          <div class="log-box" id="uniLogBox"></div>
         </div>
       </div>
 
@@ -707,15 +781,15 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--pr
                 <option value="24">24 并发</option>
               </select>
               <input class="form-input" id="lawLimit" type="number" min="0" placeholder="条数限制(0=不限)" style="width:130px;height:32px;font-size:12px" title="测试用：填正整数仅下载前 N 条，0 或留空表示不限">
-              <button class="btn btn-primary btn-sm" onclick="startLawFullDownload()">📥 一键全量下载法规库</button>
+              <button class="btn btn-primary" onclick="startLawFullDownload()">一键全量下载法规库</button>
             </div>
           </div>
         </div>
 
         <!-- 检索与筛选卡片 -->
         <div class="card">
-          <div class="card-title">🔎 法规检索与筛选
-            <span class="meta">支持按关键词、法律性质、时效性筛选预览，并勾选或按条件批量下载 .docx 原文（自动按分类建目录并断点续传）</span>
+          <div class="ant-card-head">
+            <div class="ant-card-head-title">法规检索与筛选 <span class="ant-card-head-sub">支持按关键词、法律性质、时效性筛选并批量下载 .docx 原文（自动按分类归档）</span></div>
           </div>
           <div class="form-row-4">
             <div class="form-group" style="grid-column:span 2">
@@ -752,20 +826,20 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--pr
               <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" class="law-sxx" value="1"> 已废止</label>
             </div>
             <div style="display:flex;align-items:center;gap:8px">
-              <button class="btn btn-secondary btn-sm" onclick="resetLawFilters()">重置</button>
-              <button class="btn btn-primary btn-sm" onclick="lawPage=1;searchLaws()">🔎 检索预览</button>
+              <button class="btn btn-secondary" onclick="resetLawFilters()">重置</button>
+              <button class="btn btn-primary" onclick="lawPage=1;searchLaws()">检索预览</button>
             </div>
           </div>
         </div>
 
         <!-- 实时下载进度与日志面板 -->
         <div class="card" id="lawTaskCard" style="display:none">
-          <div class="card-title">⚡ 法律法规下载进度
-            <span class="meta" id="lawTaskDesc">—</span>
-            <div style="margin-left:auto;display:flex;gap:8px">
-              <button class="btn btn-secondary btn-sm" id="lawPauseBtn" onclick="lawControl('pause')" style="display:none">⏸ 暂停</button>
-              <button class="btn btn-primary btn-sm" id="lawResumeBtn" onclick="lawControl('resume')" style="display:none">▶ 继续</button>
-              <button class="btn btn-danger btn-sm" id="lawStopBtn" onclick="lawControl('stop')" style="display:none">⏹ 停止</button>
+          <div class="ant-card-head">
+            <div class="ant-card-head-title">法律法规下载进度 <span class="ant-card-head-sub" id="lawTaskDesc">—</span></div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-secondary btn-sm" id="lawPauseBtn" onclick="lawControl('pause')" style="display:none">暂停</button>
+              <button class="btn btn-primary btn-sm" id="lawResumeBtn" onclick="lawControl('resume')" style="display:none">继续</button>
+              <button class="btn btn-danger btn-sm" id="lawStopBtn" onclick="lawControl('stop')" style="display:none">停止</button>
               <button class="btn btn-ghost btn-sm" onclick="clearLawLogs()">清空日志</button>
             </div>
           </div>
@@ -778,30 +852,33 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--pr
           <div style="height:8px;background:var(--surface-hover);border-radius:999px;overflow:hidden;margin-bottom:12px">
             <div id="lawProgBar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--primary),var(--success));transition:width .3s"></div>
           </div>
-          <div class="log-box" id="lawLogBox" style="max-height:200px"></div>
+          <div class="log-box" id="lawLogBox" style="height:340px"></div>
         </div>
 
         <!-- 检索结果预览 -->
-        <div class="card" id="lawResultsCard" style="padding:16px 18px">
-          <div class="results-toolbar" style="margin-bottom:12px">
-            <div style="font-size:13px;color:var(--text-muted)" id="lawResultSummary">点击「检索预览」浏览国家法律法规数据库，或直接点击右上角「一键全量下载法规库」</div>
-            <div style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-              <button class="btn btn-secondary btn-sm" id="lawDlSelectedBtn" onclick="startLawSelectedDownload()" disabled>📥 下载勾选 (0)</button>
-              <button class="btn btn-primary btn-sm" id="lawDlQueryBtn" onclick="startLawQueryDownload()" disabled>⚡ 下载当前筛选全部</button>
+        <div class="card" id="lawResultsCard">
+          <div class="ant-toolbar">
+            <div class="ant-toolbar-left">
+              <span style="font-weight:600;font-size:15px">法规列表</span>
+              <span class="ant-tag ant-tag-blue" id="lawResultSummary">点击「检索预览」浏览国家法律法规数据库</span>
+            </div>
+            <div class="ant-toolbar-right">
+              <button class="btn btn-secondary btn-sm" id="lawDlSelectedBtn" onclick="startLawSelectedDownload()" disabled>下载勾选 (0)</button>
+              <button class="btn btn-primary btn-sm" id="lawDlQueryBtn" onclick="startLawQueryDownload()" disabled>下载当前筛选全部</button>
             </div>
           </div>
           <div class="results-wrap">
             <table class="data">
               <thead>
                 <tr>
-                  <th style="width:36px"><input type="checkbox" id="lawCheckAll" onchange="toggleLawAllOnPage(this.checked)"></th>
+                  <th class="check"><input type="checkbox" id="lawCheckAll" onchange="toggleLawAllOnPage(this.checked)"></th>
                   <th>法规标题</th>
-                  <th style="width:120px">法律性质</th>
-                  <th style="width:160px">制定机关</th>
-                  <th style="width:105px">公布日期</th>
-                  <th style="width:105px">施行日期</th>
-                  <th style="width:86px">时效性</th>
-                  <th style="width:100px">本地状态</th>
+                  <th>法律性质</th>
+                  <th>制定机关</th>
+                  <th>公布日期</th>
+                  <th>施行日期</th>
+                  <th>时效性</th>
+                  <th>本地状态</th>
                 </tr>
               </thead>
               <tbody id="lawTbody">
@@ -823,12 +900,336 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--pr
         </div>
       </div>
 
+      <!-- ===== CNINFO (上市公司公告) ===== -->
+      <div class="page" id="page-cninfo">
+        <div class="card">
+          <div class="ant-card-head">
+            <div class="ant-card-head-title">上市公司公告检索 <span class="ant-card-head-sub">巨潮资讯网 · 覆盖沪深北三市 · PDF 原文直存</span></div>
+          </div>
+          <div class="ant-filter-grid">
+            <div>
+              <label class="form-label">公司简称或代码</label>
+              <div style="position:relative">
+                <input class="form-input" id="cnStockInput" placeholder="输入 600519 或 贵州茅台（留空查全市场）" oninput="onCnStockInput()" autocomplete="off">
+                <div id="cnStockSuggest" style="display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:120;border:1px solid var(--border);border-radius:6px;background:var(--surface);box-shadow:var(--shadow-lg);max-height:200px;overflow:auto"></div>
+                <input type="hidden" id="cnStockParam">
+              </div>
+            </div>
+            <div>
+              <label class="form-label">公告类型</label>
+              <select class="form-select" id="cnCategory" onchange="_setHashQuery({cat:this.value})"></select>
+            </div>
+            <div>
+              <label class="form-label">标题关键词</label>
+              <input class="form-input" id="cnKeyword" placeholder="如：资产评估报告、审计报告" onkeydown="if(event.key==='Enter'){cnPage=1;searchCninfo();}">
+            </div>
+            <div>
+              <label class="form-label">市场板块（未选公司时生效）</label>
+              <select class="form-select" id="cnColumn" onchange="_setHashQuery({col:this.value})">
+                <option value="szse">深市</option>
+                <option value="sse">沪市</option>
+                <option value="bj">北交所</option>
+              </select>
+            </div>
+          </div>
+          <div class="ant-filter-actions">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <span style="font-size:13px;color:var(--text-muted)">发布日期</span>
+              <input type="date" class="form-input" id="cnStartDate" style="width:142px">
+              <span style="color:var(--text-faint)">至</span>
+              <input type="date" class="form-input" id="cnEndDate" style="width:142px">
+              <button class="btn btn-secondary btn-sm" onclick="setCnDateRange(30)">近1月</button>
+              <button class="btn btn-secondary btn-sm" onclick="setCnDateRange(365)">近1年</button>
+              <button class="btn btn-secondary btn-sm" onclick="setCnDateRange(1095)">近3年</button>
+              <span style="width:1px;height:16px;background:var(--border-strong);margin:0 4px"></span>
+              <label style="font-size:13px;display:inline-flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="cnExSum" checked> 排除摘要</label>
+              <label style="font-size:13px;display:inline-flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="cnExEng" checked> 排除英文版</label>
+              <label style="font-size:13px;display:inline-flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="cnExCan" checked> 排除已取消</label>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-secondary" onclick="favCninfoSub()">★ 收藏条件</button>
+              <button class="btn btn-primary" onclick="cnPage=1;searchCninfo()">查询</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ant-toolbar">
+            <div class="ant-toolbar-left">
+              <span style="font-weight:600;font-size:15px">公告列表</span>
+              <span class="ant-tag ant-tag-blue" id="cnCountInfo">请点击「查询」预览结果</span>
+            </div>
+            <div class="ant-toolbar-right">
+              <button class="btn btn-secondary btn-sm" onclick="dlCninfoQuery()">按当前条件全量下载</button>
+              <button class="btn btn-primary btn-sm" onclick="dlCninfoSelected()">下载已勾选</button>
+            </div>
+          </div>
+          <div class="results-wrap">
+            <table class="data">
+              <thead><tr><th class="check"><input type="checkbox" id="cnCheckAll" onchange="toggleCheckAll('cnCheck',this.checked)"></th><th>代码</th><th>公司简称</th><th>公告标题</th><th>发布日期</th></tr></thead>
+              <tbody id="cnTbody"><tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text-faint)">暂无数据</td></tr></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <div id="cnPgInfo">—</div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <select class="pg-size-select" id="cnPageSize" onchange="cnPage=1;searchCninfo()">
+                <option value="20">20 条/页</option>
+                <option value="30" selected>30 条/页</option>
+                <option value="50">50 条/页</option>
+              </select>
+              <div class="pg-btns" id="cnPgBtns"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== STANDARDS (财会与资产评估准则政策) ===== -->
+      <div class="page" id="page-standards">
+        <div class="card">
+          <div class="ant-card-head">
+            <div class="ant-card-head-title">按机构与栏目检索 <span class="ant-card-head-sub">正文自动抽取为干净 Markdown + A4 PDF，附件原样保存</span></div>
+            <button class="btn btn-secondary btn-sm" id="stdPackToggleBtn" onclick="toggleStdPacks()">一键归档包 (3) ▼</button>
+          </div>
+          <div id="stdPackPanel" style="display:none;margin-bottom:16px;padding-bottom:16px;border-bottom:1px dashed var(--border)">
+            <div class="ant-pack-grid">
+              <div class="ant-pack-card">
+                <div><div class="ant-pack-title">企业会计准则全套</div><div class="ant-pack-desc">基本准则、具体准则及解释发布</div></div>
+                <button class="btn btn-primary btn-sm" onclick="dlStandardsPack('qykjzz')">立即下载</button>
+              </div>
+              <div class="ant-pack-card">
+                <div><div class="ant-pack-title">准则解读与工作通知</div><div class="ant-pack-desc">会计司解读、实施问答与征求意见</div></div>
+                <button class="btn btn-primary btn-sm" onclick="dlStandardsPack('qykjzz_qa')">立即下载</button>
+              </div>
+              <div class="ant-pack-card">
+                <div><div class="ant-pack-title">资产评估准则与法规</div><div class="ant-pack-desc">中评协评估准则与行业监管制度</div></div>
+                <button class="btn btn-primary btn-sm" onclick="dlStandardsPack('cas_all')">立即下载</button>
+              </div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:14px 16px;align-items:end">
+            <div>
+              <label class="form-label">机构与栏目</label>
+              <select class="form-select" id="stdChannel" onchange="stdPage=1;searchStandards()"></select>
+            </div>
+            <div>
+              <label class="form-label">标题关键词</label>
+              <input class="form-input" id="stdKeyword" placeholder="输入关键词..." onkeydown="if(event.key==='Enter'){stdPage=1;searchStandards();}">
+            </div>
+            <div>
+              <label class="form-label">发文字号</label>
+              <input class="form-input" id="stdDocNo" placeholder="如：财会〔2024〕" onkeydown="if(event.key==='Enter'){stdPage=1;searchStandards();}">
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-secondary" onclick="favStandardsSub()">★ 收藏条件</button>
+              <button class="btn btn-primary" onclick="stdPage=1;searchStandards()">查询</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ant-toolbar">
+            <div class="ant-toolbar-left">
+              <span style="font-weight:600;font-size:15px">政策与准则列表</span>
+              <span class="ant-tag ant-tag-blue" id="stdCountInfo">正在加载...</span>
+            </div>
+            <div class="ant-toolbar-right">
+              <button class="btn btn-secondary btn-sm" onclick="dlStandardsChannel()">下载本栏目全部</button>
+              <button class="btn btn-primary btn-sm" onclick="dlStandardsSelected()">下载已勾选</button>
+            </div>
+          </div>
+          <div class="results-wrap">
+            <table class="data">
+              <thead><tr><th class="check"><input type="checkbox" id="stdCheckAll" onchange="toggleCheckAll('stdCheck',this.checked)"></th><th>政策 / 准则标题</th><th>发文字号</th><th>发布机构</th><th>发布日期</th></tr></thead>
+              <tbody id="stdTbody"><tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text-faint)">正在加载...</td></tr></tbody>
+            </table>
+          </div>
+          <div class="pagination"><div id="stdPgInfo">—</div><div class="pg-btns" id="stdPgBtns"></div></div>
+        </div>
+      </div>
+
+      <!-- ===== REGULATORS (证监会与三大交易所) ===== -->
+      <div class="page" id="page-regulators">
+        <div class="card">
+          <div class="ant-tabs-nav">
+            <button class="ant-tab-btn reg-org-btn active" data-org="csrc" onclick="switchRegOrg('csrc')">中国证监会</button>
+            <button class="ant-tab-btn reg-org-btn" data-org="sse" onclick="switchRegOrg('sse')">上海证券交易所</button>
+            <button class="ant-tab-btn reg-org-btn" data-org="szse" onclick="switchRegOrg('szse')">深圳证券交易所</button>
+            <button class="ant-tab-btn reg-org-btn" data-org="bse" onclick="switchRegOrg('bse')">北京证券交易所</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1.2fr 1.2fr auto;gap:14px 16px;align-items:end">
+            <div>
+              <label class="form-label">业务栏目</label>
+              <select class="form-select" id="regChannel" onchange="regPage=1;searchRegulators()"></select>
+            </div>
+            <div>
+              <label class="form-label">关键词筛选</label>
+              <input class="form-input" id="regKeyword" placeholder="输入标题或文号关键词..." onkeydown="if(event.key==='Enter'){regPage=1;searchRegulators();}">
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-secondary" onclick="favRegulatorsSub()">★ 收藏条件</button>
+              <button class="btn btn-primary" onclick="regPage=1;searchRegulators()">查询</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ant-toolbar">
+            <div class="ant-toolbar-left">
+              <span style="font-weight:600;font-size:15px">规则与公告列表</span>
+              <span class="ant-tag ant-tag-blue" id="regCountInfo">正在加载...</span>
+            </div>
+            <div class="ant-toolbar-right">
+              <button class="btn btn-secondary btn-sm" onclick="dlRegulatorsChannel()">批量下载本栏目</button>
+              <button class="btn btn-primary btn-sm" onclick="dlRegulatorsSelected()">下载已勾选</button>
+            </div>
+          </div>
+          <div class="results-wrap">
+            <table class="data">
+              <thead><tr><th class="check"><input type="checkbox" id="regCheckAll" onchange="toggleCheckAll('regCheck',this.checked)"></th><th>标题</th><th>文号</th><th>发布机构</th><th>发布日期</th></tr></thead>
+              <tbody id="regTbody"><tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text-faint)">正在加载...</td></tr></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <div id="regPgInfo">—</div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <select class="pg-size-select" id="regPageSize" onchange="regPage=1;searchRegulators()">
+                <option value="20" selected>20 条/页</option>
+                <option value="50">50 条/页</option>
+              </select>
+              <div class="pg-btns" id="regPgBtns"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PATENTS (专利查询与知识产权) ===== -->
+      <div class="page" id="page-patents">
+        <div class="card">
+          <div class="ant-tabs-nav">
+            <button class="ant-tab-btn active" id="patTabSearch" onclick="switchPatSub('search')">专利查询与公开全文 PDF</button>
+            <button class="ant-tab-btn" id="patTabPolicy" onclick="switchPatSub('policy')">审查指南与国知局政策公告</button>
+          </div>
+          <div id="patSearchFilter">
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px 16px;align-items:end">
+              <div><label class="form-label">申请人 / 企业名称</label><input class="form-input" id="patApplicant" placeholder="如：华为技术有限公司"></div>
+              <div><label class="form-label">发明名称关键词</label><input class="form-input" id="patKeyword" placeholder="输入关键词..."></div>
+              <div><label class="form-label">单个公开(公告)号</label><input class="form-input" id="patPubNo" placeholder="如：CN112345678A"></div>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-secondary" onclick="favPatentSub()">★ 收藏条件</button>
+                <button class="btn btn-primary" onclick="patPage=1;searchPatents()">查询</button>
+              </div>
+            </div>
+            <details style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)">
+              <summary style="cursor:pointer;font-size:13px;color:var(--primary);font-weight:500">批量粘贴公开号 / 申请号直接下载 PDF</summary>
+              <div style="margin-top:10px">
+                <textarea class="form-textarea" id="patBatchNums" rows="3" placeholder="每行一个公开号，例如：&#10;CN112345678A&#10;CN213456789U"></textarea>
+                <div style="display:flex;gap:10px;margin-top:10px;align-items:center">
+                  <input class="form-input" id="patBatchName" placeholder="归档子文件夹名称（如：某客户专利包）" style="max-width:260px">
+                  <button class="btn btn-primary btn-sm" onclick="dlPatentNumbers()">排队下载这些专利 PDF</button>
+                </div>
+              </div>
+            </details>
+          </div>
+          <div id="patPolicyFilter" style="display:none">
+            <div style="display:grid;grid-template-columns:1.2fr 1.2fr auto;gap:14px 16px;align-items:end">
+              <div><label class="form-label">国知局栏目</label><select class="form-select" id="patPolChannel" onchange="searchCnipaPolicies()"></select></div>
+              <div><label class="form-label">关键词</label><input class="form-input" id="patPolKw" placeholder="输入关键词..." onkeydown="if(event.key==='Enter')searchCnipaPolicies()"></div>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-secondary" onclick="favCnipaSub()">★ 收藏条件</button>
+                <button class="btn btn-primary" onclick="searchCnipaPolicies()">查询</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="patSearchPanel">
+          <div class="card">
+            <div class="ant-toolbar">
+              <div class="ant-toolbar-left">
+                <span style="font-weight:600;font-size:15px">专利检索结果</span>
+                <span class="ant-tag ant-tag-blue" id="patCountInfo">输入条件后点击「查询」</span>
+              </div>
+              <div class="ant-toolbar-right">
+                <button class="btn btn-primary btn-sm" onclick="dlPatentSelected()">下载已勾选专利 PDF</button>
+              </div>
+            </div>
+            <div class="results-wrap">
+              <table class="data">
+                <thead><tr><th class="check"><input type="checkbox" id="patCheckAll" onchange="toggleCheckAll('patCheck',this.checked)"></th><th>公开(公告)号</th><th>发明名称</th><th>申请人</th><th>公开日</th></tr></thead>
+                <tbody id="patTbody"><tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text-faint)">暂无数据</td></tr></tbody>
+              </table>
+            </div>
+            <div class="pagination">
+              <div id="patPgInfo">—</div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                <select class="pg-size-select" id="patPageSize" onchange="patPage=1;searchPatents()">
+                  <option value="10" selected>10 条/页</option>
+                  <option value="20">20 条/页</option>
+                  <option value="50">50 条/页</option>
+                </select>
+                <div class="pg-btns" id="patPgBtns"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="patPolicyPanel" style="display:none">
+          <div class="card">
+            <div class="ant-toolbar">
+              <div class="ant-toolbar-left">
+                <span style="font-weight:600;font-size:15px">政策公告列表</span>
+                <span class="ant-tag ant-tag-blue">正文自动抽取 Markdown + A4 PDF + 原附件</span>
+              </div>
+              <div class="ant-toolbar-right">
+                <button class="btn btn-secondary btn-sm" onclick="dlCnipaPack()">一键打包下载政策与公报</button>
+                <button class="btn btn-primary btn-sm" onclick="dlCnipaSelected()">下载已勾选</button>
+              </div>
+            </div>
+            <div class="results-wrap">
+              <table class="data">
+                <thead><tr><th class="check"><input type="checkbox" id="patPolCheckAll" onchange="toggleCheckAll('patPolCheck',this.checked)"></th><th>标题</th><th>文号</th><th>发布日期</th></tr></thead>
+                <tbody id="patPolTbody"><tr><td colspan="4" style="text-align:center;padding:36px;color:var(--text-faint)">加载中...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SYNC (常用检索收藏) ===== -->
+      <div class="page" id="page-sync">
+        <div class="card">
+          <div class="ant-card-head">
+            <div class="ant-card-head-title">常用检索收藏列表 <span class="ant-card-head-sub">展示各板块收藏的检索条件，支持增量同步或全量核对补漏</span></div>
+            <button class="btn btn-primary" onclick="syncAllSubs()">全部同步最新</button>
+          </div>
+          <div class="results-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>所属板块</th>
+                  <th>收藏名称</th>
+                  <th>收藏的搜索条件</th>
+                  <th>上次同步时间</th>
+                  <th>上次新增</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="subTbody">
+                <tr><td colspan="6" style="text-align:center;padding:36px;color:var(--text-faint)">暂无收藏的搜索条件，请在各下载页点击「收藏条件」</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
       <!-- ===== FILES ===== -->
       <div class="page" id="page-files">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
-          <button class="btn btn-primary btn-sm" id="fileTabCases" onclick="switchFileSource('cases')">⚖️ 诉讼案例 (.doc)</button>
-          <button class="btn btn-secondary btn-sm" id="fileTabLaws" onclick="switchFileSource('laws')">📚 法律法规 (.docx)</button>
-          <span style="font-size:12px;color:var(--text-muted);margin-left:auto" id="fileSourceHint">数据源: SQLite</span>
+        <div class="card">
+        <div class="ant-tabs-nav" style="justify-content:space-between;align-items:center">
+          <div style="display:flex;gap:24px">
+            <button class="ant-tab-btn active" id="fileTabCases" onclick="switchFileSource('cases')">诉讼案例 (.doc)</button>
+            <button class="ant-tab-btn" id="fileTabLaws" onclick="switchFileSource('laws')">法律法规 (.docx)</button>
+            <button class="ant-tab-btn" id="fileTabFin" onclick="switchFileSource('fin')">公告 / 准则 / 监管 / 专利</button>
+          </div>
+          <span class="ant-tag" id="fileSourceHint">数据源: SQLite</span>
         </div>
 
         <div id="filesCasesPanel">
@@ -905,83 +1306,165 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--pr
             </div>
           </div>
         </div>
+        <div id="filesFinPanel" style="display:none">
+          <div class="ant-toolbar">
+            <div class="ant-toolbar-left">
+              <select class="form-select" id="finFDomain" style="width:170px" onchange="finFilePage=1;refreshFinFiles()">
+                <option value="">全部新领域</option>
+                <option value="cninfo">上市公司公告</option>
+                <option value="standards">财会与评估准则</option>
+                <option value="regulators">证监会与交易所</option>
+                <option value="patents">专利与知识产权</option>
+              </select>
+              <input class="form-input" id="finFSearch" placeholder="搜索标题 / 文号 / 公司 / 申请人..." style="width:260px" onkeydown="if(event.key==='Enter'){finFilePage=1;refreshFinFiles()}">
+              <select class="form-select" id="finFStatus" style="width:130px" onchange="finFilePage=1;refreshFinFiles()">
+                <option value="">全部状态</option>
+                <option value="done">已下载</option>
+                <option value="failed">下载失败</option>
+              </select>
+              <button class="btn btn-primary" onclick="finFilePage=1;refreshFinFiles()">查询</button>
+            </div>
+            <div class="ant-toolbar-right">
+              <button class="btn btn-danger" onclick="deleteSelectedFinDocs()">删除已勾选</button>
+              <a class="btn btn-secondary" href="/api/fin/export_csv" target="_blank">导出清单 (CSV)</a>
+            </div>
+          </div>
+          <div class="results-wrap">
+            <table class="data">
+              <thead><tr><th class="check"><input type="checkbox" id="finFCheckAll" onchange="toggleCheckAll('finFCheck',this.checked)"></th><th>标题</th><th>文号/号</th><th>机构/公司</th><th>日期</th><th>状态</th><th>操作</th></tr></thead>
+              <tbody id="finFTbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <div id="finFPgInfo">—</div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <select class="pg-size-select" id="finFPageSize" onchange="finFilePage=1;refreshFinFiles()">
+                <option value="20">20 条/页</option>
+                <option value="30" selected>30 条/页</option>
+                <option value="50">50 条/页</option>
+                <option value="100">100 条/页</option>
+              </select>
+              <div class="pg-btns" id="finFPgBtns"></div>
+            </div>
+          </div>
+        </div>
+        </div>
       </div>
 
       <!-- ===== SETTINGS ===== -->
       <div class="page" id="page-settings">
         <div class="card">
-          <div class="card-title">🎨 外观</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
-            <div><div style="font-weight:500">深色模式</div><div style="font-size:12px;color:var(--text-muted)">自动记忆</div></div>
+          <div class="ant-card-head">
+            <div class="ant-card-head-title">外观设置</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0">
+            <div><div style="font-weight:500">深色模式</div><div style="font-size:12px;color:var(--text-muted)">自动记忆并应用全局主题</div></div>
             <label class="switch"><input type="checkbox" id="darkSwitch" onchange="toggleTheme()"><span class="slider"></span></label>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title">🗄️ 存储路径
-            <span class="meta">支持调出系统窗口选择目录或文件，保存后立即生效</span>
+          <div class="ant-card-head">
+            <div class="ant-card-head-title">存储路径配置 <span class="ant-card-head-sub">支持调用系统窗口选择目录或文件，保存后立即生效</span></div>
           </div>
 
-          <div class="form-group">
-            <label class="form-label">📥 诉讼案例下载目录（裁判文书 .doc）</label>
-            <div style="display:flex;gap:8px;align-items:center">
-              <input class="form-input" id="sDownloadDir" placeholder="~/智库快下/诉讼案例">
-              <button class="btn btn-secondary btn-sm" onclick="pickDir('sDownloadDir','选择诉讼案例下载目录',this)">📂 选择目录</button>
-              <button class="btn btn-secondary btn-sm" onclick="testPath('sDownloadDir')">测试可写</button>
+          <div class="form-row" style="margin-bottom:14px">
+            <div class="form-group">
+              <label class="form-label">诉讼案例下载目录（.doc）</label>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input class="form-input" id="sDownloadDir" placeholder="~/智库快下/诉讼案例">
+                <button class="btn btn-secondary" onclick="pickDir('sDownloadDir','选择诉讼案例下载目录',this)">选择目录</button>
+                <button class="btn btn-secondary" onclick="testPath('sDownloadDir')">检测</button>
+              </div>
+              <div class="form-hint">默认 <code>~/智库快下/诉讼案例</code></div>
             </div>
-            <div class="form-hint">所有裁判文书 .doc 文件放这里。留空默认 <code>~/智库快下/诉讼案例</code></div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">📚 法律法规下载目录（国家法律法规库 .docx）</label>
-            <div style="display:flex;gap:8px;align-items:center">
-              <input class="form-input" id="sLawsDownloadDir" placeholder="~/智库快下/法律法规">
-              <button class="btn btn-secondary btn-sm" onclick="pickDir('sLawsDownloadDir','选择法律法规下载目录',this)">📂 选择目录</button>
-              <button class="btn btn-secondary btn-sm" onclick="testPath('sLawsDownloadDir')">测试可写</button>
+            <div class="form-group">
+              <label class="form-label">法律法规下载目录（.docx）</label>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input class="form-input" id="sLawsDownloadDir" placeholder="~/智库快下/法律法规">
+                <button class="btn btn-secondary" onclick="pickDir('sLawsDownloadDir','选择法律法规下载目录',this)">选择目录</button>
+                <button class="btn btn-secondary" onclick="testPath('sLawsDownloadDir')">检测</button>
+              </div>
+              <div class="form-hint">默认 <code>~/智库快下/法律法规</code></div>
             </div>
-            <div class="form-hint">按法律性质分类存放 .docx 法规原文及 <code>index.jsonl</code> / <code>index.csv</code>。留空默认 <code>~/智库快下/法律法规</code></div>
           </div>
 
-          <div class="form-group">
-            <label class="form-label">🗃️ SQLite 数据库文件</label>
-            <div style="display:flex;gap:8px;align-items:center">
-              <input class="form-input" id="sDbPath" placeholder="~/.zhiku-dl/zhiku.db">
-              <button class="btn btn-secondary btn-sm" onclick="pickDirForFile('sDbPath','选择数据库所在目录','zhiku.db',this)">📂 选目录</button>
-              <button class="btn btn-secondary btn-sm" onclick="pickFile('sDbPath','选择已有 SQLite 数据库',['db','sqlite','sqlite3'],this)">📄 选已有</button>
+          <div class="form-row" style="margin-bottom:14px">
+            <div class="form-group">
+              <label class="form-label">上市公司公告目录（PDF）</label>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input class="form-input" id="sCninfoDownloadDir" placeholder="~/智库快下/上市公司公告">
+                <button class="btn btn-secondary" onclick="pickDir('sCninfoDownloadDir','选择上市公司公告目录',this)">选择目录</button>
+              </div>
             </div>
-            <div class="form-hint">去重、历史记录、状态管理都存这里。留空默认 <code>~/.zhiku-dl/zhiku.db</code></div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">🔑 认证配置文件（JSON）</label>
-            <div style="display:flex;gap:8px;align-items:center">
-              <input class="form-input" id="sConfigPath" placeholder="~/.zhiku-dl/config.json">
-              <button class="btn btn-secondary btn-sm" onclick="pickDirForFile('sConfigPath','选择 JSON 配置所在目录','config.json',this)">📂 选目录</button>
-              <button class="btn btn-secondary btn-sm" onclick="pickFile('sConfigPath','选择已有 JSON 配置文件',['json'],this)">📄 选已有</button>
+            <div class="form-group">
+              <label class="form-label">财会与评估准则目录（Markdown + 原附件）</label>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input class="form-input" id="sStandardsDownloadDir" placeholder="~/智库快下/财会与评估准则政策">
+                <button class="btn btn-secondary" onclick="pickDir('sStandardsDownloadDir','选择财会与评估准则目录',this)">选择目录</button>
+              </div>
             </div>
-            <div class="form-hint">保存 Cookie / Token 等认证信息。留空默认 <code>~/.zhiku-dl/config.json</code></div>
+          </div>
+
+          <div class="form-row" style="margin-bottom:14px">
+            <div class="form-group">
+              <label class="form-label">证监会与交易所目录（Markdown + 原附件）</label>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input class="form-input" id="sRegulatorsDownloadDir" placeholder="~/智库快下/监管规则与交易所公告">
+                <button class="btn btn-secondary" onclick="pickDir('sRegulatorsDownloadDir','选择监管与交易所目录',this)">选择目录</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">专利与知识产权目录（PDF + Markdown）</label>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input class="form-input" id="sPatentsDownloadDir" placeholder="~/智库快下/专利与知识产权">
+                <button class="btn btn-secondary" onclick="pickDir('sPatentsDownloadDir','选择专利与知识产权目录',this)">选择目录</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-bottom:14px">
+            <div class="form-group">
+              <label class="form-label">SQLite 数据库文件</label>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input class="form-input" id="sDbPath" placeholder="~/.zhiku-dl/zhiku.db">
+                <button class="btn btn-secondary" onclick="pickDirForFile('sDbPath','选择数据库所在目录','zhiku.db',this)">选目录</button>
+                <button class="btn btn-secondary" onclick="pickFile('sDbPath','选择已有 SQLite 数据库',['db','sqlite','sqlite3'],this)">选已有</button>
+              </div>
+              <div class="form-hint">默认 <code>~/.zhiku-dl/zhiku.db</code>，保存去重与状态</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">认证配置文件（JSON）</label>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input class="form-input" id="sConfigPath" placeholder="~/.zhiku-dl/config.json">
+                <button class="btn btn-secondary" onclick="pickDirForFile('sConfigPath','选择 JSON 配置所在目录','config.json',this)">选目录</button>
+                <button class="btn btn-secondary" onclick="pickFile('sConfigPath','选择已有 JSON 配置文件',['json'],this)">选已有</button>
+              </div>
+              <div class="form-hint">默认 <code>~/.zhiku-dl/config.json</code></div>
+            </div>
           </div>
 
           <div class="form-group">
-            <label class="form-label">状态提示</label>
+            <label class="form-label">当前状态检测</label>
             <div id="sInfo" style="font-size:12px;line-height:1.8;padding:12px;background:var(--surface-alt);border-radius:6px;border:1px solid var(--border);color:var(--text-muted)">加载中...</div>
           </div>
 
           <div style="display:flex;gap:10px">
-            <button class="btn btn-primary" onclick="saveSettings()">💾 保存并生效</button>
-            <button class="btn btn-secondary" onclick="resetSettings()">↺ 恢复家目录默认</button>
+            <button class="btn btn-primary" onclick="saveSettings()">保存并生效</button>
+            <button class="btn btn-secondary" onclick="resetSettings()">恢复家目录默认</button>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title">ℹ️ 关于</div>
-          <p style="font-size:13px;color:var(--text-muted);line-height:1.8">
+          <div class="ant-card-head">
+            <div class="ant-card-head-title">关于智库快下</div>
+          </div>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.9">
             <b>智库快下 · 多源公开资料一体化批量下载中心</b><br>
-            ⚖️ 诉讼案例：对接中国裁判文书网，支持 cURL 一键解析认证、联动筛选预览与队列批量下载（.doc）<br>
-            📚 法律法规：对接国家法律法规数据库（flk.npc.gov.cn），免登录支持检索预览、分类筛选与全量并发下载（.docx），自动按法律性质归档并支持断点续传<br>
-            🧩 可扩展架构：预留独立数据源与分目录归档规范，后续可扩展企业财报、专利文献、行业研报等模块<br>
-            🗄️ SQLite 本地持久化去重，支持实时进度、日志排查与本地文件管理<br>
-            ⚠️ 本工具仅用于个人学术与行业研究
+            · <b>诉讼案例：</b>对接中国裁判文书网，支持 cURL 解析认证、联动筛选预览与队列批量下载（.doc）<br>
+            · <b>法律法规：</b>对接国家法律法规数据库（flk.npc.gov.cn），支持检索预览与全量并发下载（.docx）<br>
+            · <b>企业公告、财会准则、监管与专利：</b>对接巨潮资讯、财政部/中评协、证监会/三大交易所及国知局公开频道，正文抽取为干净 Markdown + A4 PDF 并附带原附件<br>
+            · <b>数据安全：</b>SQLite 本地持久化去重，仅用于个人学术与行业研究
           </p>
         </div>
       </div>
@@ -990,39 +1473,209 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--pr
 </div>
 
 <div id="toastHost"></div>
+<div id="antTooltip" class="ant-tooltip"></div>
+<div id="uiConfirmModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.45);backdrop-filter:blur(2px);align-items:center;justify-content:center;padding:16px">
+  <div style="width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.25);padding:20px">
+    <div id="uiConfirmTitle" style="font-size:16px;font-weight:600;color:var(--text);margin-bottom:8px">确认操作</div>
+    <div id="uiConfirmMsg" style="font-size:13px;line-height:1.6;color:var(--text-muted);margin-bottom:18px;white-space:pre-line"></div>
+    <div style="display:flex;justify-content:flex-end;gap:10px">
+      <button class="btn btn-secondary btn-sm" id="uiConfirmCancel">取消</button>
+      <button class="btn btn-primary btn-sm" id="uiConfirmOk">确认</button>
+    </div>
+  </div>
+</div>
+<div id="quickSaveModal" style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(15,23,42,.45);backdrop-filter:blur(2px);align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)closeQuickSave()">
+  <div style="width:100%;max-width:540px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.25);padding:22px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <div style="font-size:16px;font-weight:600;color:var(--text)">🔗 单篇公告 / 政策网址快捷保存</div>
+      <button class="btn btn-ghost btn-sm" onclick="closeQuickSave()">✕</button>
+    </div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px">支持证监会、财政部、三大交易所、国知局等官网详情页或 PDF 直链，自动去噪抽成干净 Markdown 并导出 A4 排版 PDF。</div>
+    <input class="form-input" id="qsUrlInput" placeholder="粘贴网址，如 https://www.csrc.gov.cn/csrc/c101928/c7667584/content.shtml" onkeydown="if(event.key==='Enter')runQuickSave()">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:12px;flex-wrap:wrap">
+      <label style="font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="qsExportPdf" checked> 同时导出干净版 A4 PDF</label>
+      <button class="btn btn-primary" id="qsSubmitBtn" onclick="runQuickSave()">立即抽取保存</button>
+    </div>
+    <div id="qsResult" style="display:none;margin-top:14px;padding:12px;border-radius:8px;background:var(--surface-alt);border:1px solid var(--border);font-size:12px;line-height:1.7"></div>
+  </div>
+</div>
 
 <script>
-const POLL=1500, TABS={search:"诉讼案例下载",laws:"法律法规下载",dashboard:"实时监控",files:"文件管理",settings:"系统设置"};
+const POLL=1500, TABS={search:"诉讼案例下载",laws:"法律法规下载",cninfo:"上市公司公告",standards:"财会与评估准则",regulators:"证监会与交易所",patents:"专利与知识产权",sync:"常用检索收藏",dashboard:"下载实时进度",files:"文件管理",settings:"系统设置"};
 let searchRes=null, searchPage=1, searchPageSize=15, lastSearchTotal=0, filePage=1, selectAllMode=false;
 let lastFacetsS45=[], lastFacetsKey="";
 let savedAuth={has_cookie:false, cookie_masked:""};
 let currentTab="search", isTaskRunning=false, isLawTaskRunning=false, lastSpeedSeries=[];
 let lawPage=1, lawTotal=0, lawItems=[], lawSelected=new Map(), lawLoadedOnce=false;
 let fileSource="cases", lawFilePage=1;
+let finMeta=null, _finMetaPromise=null, cnPage=1, cnItems=[], stdPage=1, stdItems=[], regOrg="csrc", regPage=1, regItems=[], patSub="search", patPage=1, patItems=[], patPolItems=[], finFilePage=1;
+let stdLoadedOnce=false, regLoadedOnce=false, patPolLoadedOnce=false, finPollTimer=null, isFinTaskRunning=false;
+let _lastUniState = { cases: null, laws: null, fin: null };
 
 /* ===== Theme ===== */
 function applyTheme(dark){document.documentElement.dataset.theme=dark?"dark":"";localStorage.setItem("w-theme",dark?"dark":"light");const s=document.getElementById("darkSwitch");if(s)s.checked=dark;document.getElementById("iSun").style.display=dark?"none":"";document.getElementById("iMoon").style.display=dark?"":dark?"none":""}
 function toggleTheme(){applyTheme(document.getElementById("darkSwitch").checked)}
 applyTheme(localStorage.getItem("w-theme")==="dark");
 
-/* ===== Toast ===== */
+/* ===== Toast & In-Page Confirm Modal ===== */
 function toast(msg,t="info"){const el=document.createElement("div");el.className="toast "+t;el.innerHTML=msg;document.getElementById("toastHost").appendChild(el);setTimeout(()=>el.remove(),2800)}
+function uiConfirm({title="确认操作", msg="", okText="确认", danger=false}={}){
+  return new Promise(resolve=>{
+    const modal=document.getElementById("uiConfirmModal");
+    const btnOk=document.getElementById("uiConfirmOk");
+    const btnCancel=document.getElementById("uiConfirmCancel");
+    document.getElementById("uiConfirmTitle").textContent=title;
+    document.getElementById("uiConfirmMsg").textContent=msg;
+    btnOk.textContent=okText;
+    btnOk.className="btn btn-sm "+(danger?"btn-danger":"btn-primary");
+    modal.style.display="flex";
+    const close=(res)=>{
+      modal.style.display="none";
+      btnOk.onclick=null; btnCancel.onclick=null; modal.onclick=null;
+      document.removeEventListener("keydown", onKey);
+      resolve(res);
+    };
+    const onKey=(e)=>{ if(e.key==="Escape") close(false); else if(e.key==="Enter") close(true); };
+    btnOk.onclick=()=>close(true);
+    btnCancel.onclick=()=>close(false);
+    modal.onclick=(e)=>{ if(e.target===modal) close(false); };
+    document.addEventListener("keydown", onKey);
+  });
+}
 
-/* ===== Nav ===== */
-function showTab(n){
+/* ===== Nav & Hash Persistence (Tabs + Sub-Tabs + Dropdown Filters) ===== */
+function _parseHash(){
+  const raw=(location.hash||"").replace(/^#/,"");
+  const qIdx=raw.indexOf("?");
+  const pathPart=qIdx>=0?raw.slice(0,qIdx):raw;
+  const queryPart=qIdx>=0?raw.slice(qIdx+1):"";
+  const [tab, sub]=pathPart.split("/");
+  return { tab: (tab && TABS[tab]) ? tab : "", sub: sub || "", params: new URLSearchParams(queryPart) };
+}
+function _setHashQuery(patch){
+  const p=_parseHash();
+  const basePath = p.tab ? (p.sub ? `${p.tab}/${p.sub}` : p.tab) : currentTab;
+  const sp = p.params;
+  Object.entries(patch||{}).forEach(([k,v])=>{
+    if(v===undefined || v===null || v==="") sp.delete(k);
+    else sp.set(k, String(v));
+  });
+  const qs = sp.toString();
+  const nextHash = "#" + basePath + (qs ? "?" + qs : "");
+  if(location.hash!==nextHash) history.replaceState(null,"",nextHash);
+  localStorage.setItem("w-last-tab", nextHash);
+}
+function _applyHashControls(tab, sub, params){
+  if(!params) return;
+  const setVal=(id, k)=>{
+    if(!params.has(k)) return;
+    const el=document.getElementById(id);
+    if(!el) return;
+    const val=params.get(k)||"";
+    if(el.tagName==="SELECT"){
+      if([...el.options].some(o=>o.value===val)) el.value=val;
+    }else{
+      el.value=val;
+    }
+  };
+  if(tab==="files"){
+    if(sub==="fin" || fileSource==="fin"){
+      setVal("finFDomain","domain");
+      setVal("finFStatus","status");
+      setVal("finFSearch","q");
+      setVal("finFPageSize","size");
+      if(params.has("page")) finFilePage=Math.max(1, parseInt(params.get("page"),10)||1);
+    }else if(sub==="laws" || fileSource==="laws"){
+      setVal("lfFlxz","flxz");
+      setVal("lfStatus","status");
+      setVal("lfSearch","q");
+      setVal("lfPageSize","size");
+      if(params.has("page")) lawFilePage=Math.max(1, parseInt(params.get("page"),10)||1);
+    }else{
+      setVal("fStatus","status");
+      setVal("fSearch","q");
+      setVal("fPageSizeSelect","size");
+      if(params.has("page")) filePage=Math.max(1, parseInt(params.get("page"),10)||1);
+    }
+  }else if(tab==="cninfo"){
+    setVal("cnStockParam","stock");
+    setVal("cnStockInput","stockLabel");
+    setVal("cnColumn","col");
+    setVal("cnCategory","cat");
+    setVal("cnKeyword","kw");
+    setVal("cnStartDate","sd");
+    setVal("cnEndDate","ed");
+    setVal("cnPageSize","size");
+    if(params.has("page")) cnPage=Math.max(1, parseInt(params.get("page"),10)||1);
+  }else if(tab==="standards"){
+    setVal("stdChannel","ch");
+    setVal("stdKeyword","kw");
+    setVal("stdDocNo","dn");
+    if(params.has("page")) stdPage=Math.max(1, parseInt(params.get("page"),10)||1);
+  }else if(tab==="regulators"){
+    setVal("regChannel","ch");
+    setVal("regKeyword","kw");
+    setVal("regPageSize","size");
+    if(params.has("page")) regPage=Math.max(1, parseInt(params.get("page"),10)||1);
+  }else if(tab==="patents"){
+    setVal("patPolChannel","ch");
+    setVal("patPolKw","kw");
+    setVal("patApplicant","app");
+    setVal("patKeyword","pkw");
+    setVal("patPubNo","pno");
+    setVal("patPageSize","size");
+    if(params.has("page")) patPage=Math.max(1, parseInt(params.get("page"),10)||1);
+  }else if(tab==="dashboard"){
+    setVal("uniLogFilter","log");
+  }else if(tab==="laws"){
+    setVal("lawCategory","cat");
+    setVal("lawKeyword","kw");
+    setVal("lawOrder","order");
+    setVal("lawPageSize","size");
+  }
+}
+
+function showTab(n, sub="", keepParams=false){
+  if(!TABS[n]) n="search";
+  const curParsed = _parseHash();
+  const params = (keepParams && curParsed.tab===n) ? curParsed.params : null;
   currentTab=n;
   document.querySelectorAll(".nav-item").forEach(x=>x.classList.toggle("active",x.dataset.tab===n));
   document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
   document.getElementById("page-"+n).classList.add("active");
   document.getElementById("topTitle").textContent=TABS[n]||n;
-  location.hash=n;
-  if(n==="files") { if(fileSource==="laws") refreshLawFiles(); else refreshFiles(); }
-  if(n==="laws") { loadLawMeta(); pollLawStatus(); if(!lawLoadedOnce){ lawLoadedOnce=true; searchLaws(); } }
-  if(n==="dashboard") pollOnce();
+
+  let basePath = `#${n}`;
+  if(n==="files"){
+    const s = sub || fileSource || "cases";
+    fileSource = s;
+    basePath = `#files/${s}`;
+  } else if(n==="regulators"){
+    const o = sub || regOrg || "csrc";
+    regOrg = o;
+    basePath = `#regulators/${o}`;
+  } else if(n==="patents"){
+    const ps = sub || patSub || "search";
+    patSub = ps;
+    basePath = `#patents/${ps}`;
+  }
+  const qs = params ? params.toString() : "";
+  const targetHash = basePath + (qs ? "?" + qs : "");
+  if(location.hash!==targetHash) history.replaceState(null,"",targetHash);
+  localStorage.setItem("w-last-tab", targetHash);
+
+  if(n==="files"){ _applyHashControls("files", fileSource, params); switchFileSource(fileSource, true); }
+  if(n==="laws") { _applyHashControls("laws", "", params); loadLawMeta(); pollLawStatus(); if(!lawLoadedOnce){ lawLoadedOnce=true; searchLaws(); } }
+  if(n==="cninfo") { loadFinMeta().then(()=>{ _applyHashControls("cninfo","",params); if(params && (params.has("stock")||params.has("kw")||params.has("cat")||params.has("page"))) searchCninfo(); }); }
+  if(n==="standards") { loadFinMeta().then(()=>{ _applyHashControls("standards","",params); if(!stdLoadedOnce){ stdLoadedOnce=true; searchStandards(); } }); }
+  if(n==="regulators") { loadFinMeta().then(()=>{ switchRegOrg(regOrg, true, params); }); }
+  if(n==="patents") { loadFinMeta().then(()=>{ _applyHashControls("patents",patSub,params); switchPatSub(patSub, true); }); }
+  if(n==="sync") { loadSubs(); }
+  if(n==="dashboard") { _applyHashControls("dashboard","",params); refreshUnifiedDashboard(); }
   if(n==="settings") loadSettings();
 }
 document.querySelectorAll(".nav-item").forEach(x=>x.onclick=()=>showTab(x.dataset.tab));
-window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h&&TABS[h])showTab(h)});
+window.addEventListener("hashchange",()=>{const p=_parseHash(); if(p.tab) showTab(p.tab, p.sub, true);});
 
 /* ===== Settings ===== */
 async function loadSettings(){
@@ -1030,6 +1683,10 @@ async function loadSettings(){
     const s=await fetch("/api/settings").then(r=>r.json());
     document.getElementById("sDownloadDir").value=s.download_dir||"";
     document.getElementById("sLawsDownloadDir").value=s.laws_download_dir||"";
+    document.getElementById("sCninfoDownloadDir").value=s.cninfo_download_dir||"";
+    document.getElementById("sStandardsDownloadDir").value=s.standards_download_dir||"";
+    document.getElementById("sRegulatorsDownloadDir").value=s.regulators_download_dir||"";
+    document.getElementById("sPatentsDownloadDir").value=s.patents_download_dir||"";
     document.getElementById("sDbPath").value=s.db_path||"";
     document.getElementById("sConfigPath").value=s.config_path||"";
     const info=document.getElementById("sInfo");
@@ -1096,6 +1753,10 @@ async function saveSettings(){
   const body={
     download_dir:document.getElementById("sDownloadDir").value.trim(),
     laws_download_dir:document.getElementById("sLawsDownloadDir").value.trim(),
+    cninfo_download_dir:document.getElementById("sCninfoDownloadDir").value.trim(),
+    standards_download_dir:document.getElementById("sStandardsDownloadDir").value.trim(),
+    regulators_download_dir:document.getElementById("sRegulatorsDownloadDir").value.trim(),
+    patents_download_dir:document.getElementById("sPatentsDownloadDir").value.trim(),
     db_path:document.getElementById("sDbPath").value.trim(),
     config_path:document.getElementById("sConfigPath").value.trim(),
     auto_create_dir:true,
@@ -1110,8 +1771,8 @@ async function saveSettings(){
     refreshFiles().catch(()=>{});
   }catch(e){toast("保存失败","error")}
 }
-function resetSettings(){
-  if(!confirm("恢复为家目录下的默认路径？"))return;
+async function resetSettings(){
+  if(!(await uiConfirm({title:"恢复默认路径", msg:"确认将下载路径、数据库与配置恢复为家目录下的默认路径？", okText:"恢复默认"})))return;
   document.getElementById("sDownloadDir").value="";
   document.getElementById("sLawsDownloadDir").value="";
   document.getElementById("sDbPath").value="";
@@ -2130,56 +2791,7 @@ async function pollOnce(){
       _updateStatusBadge(s);
       return;
     }
-    const [s,sp,db]=await Promise.all([
-      fetch("/api/status").then(r=>r.json()),
-      fetch("/api/speed").then(r=>r.json()),
-      fetch("/api/db_overview").then(r=>r.json()),
-    ]);
-    _updateStatusBadge(s);
-
-    // Stats
-    document.getElementById("dbDone").textContent=db.done;
-    document.getElementById("dbSize").textContent=db.total_size_mb+" MB";
-    document.getElementById("stDone").textContent=s.done;
-    document.getElementById("stTarget").textContent=s.target;
-    document.getElementById("stSpeed").textContent=s.speed;
-    document.getElementById("stEta").textContent=s.eta_str||"-";
-    document.getElementById("stElapsed").textContent=s.elapsed_str||"-";
-
-    // Ring
-    const pct=s.target>0?Math.round(s.done/s.target*100):0;
-    document.getElementById("ringPct").textContent=pct+"%";
-    const circ=408.4;
-    document.getElementById("ringFg").style.strokeDashoffset=circ*(1-pct/100);
-
-    document.getElementById("vPage").textContent=s.page||"-";
-    document.getElementById("vKw").textContent=s.task_id?`[${s.task_id}] ${s.keyword||"-"}`:(s.keyword||"-");
-    document.getElementById("vSkip").textContent=s.already||0;
-    document.getElementById("vAuth").textContent=s.skipped||0;
-    document.getElementById("vFail").textContent=s.failed||0;
-    document.getElementById("vTitle").textContent=s.title_match||"—";
-    renderTaskQueue(s);
-
-    // Buttons
-    document.getElementById("btnPause").disabled=!s.running||s.paused;
-    document.getElementById("btnResume").disabled=!s.paused;
-    document.getElementById("btnStop").disabled=!s.running&&!s.paused;
-
-    // Logs
-    const box=document.getElementById("logBox");
-    const serverLogs=s.logs||[];
-    if(serverLogs.length < box.children.length){ box.innerHTML=""; }
-    const existing=box.children.length;
-    serverLogs.slice(existing).forEach(l=>{
-      const d=document.createElement("div");
-      d.innerHTML=`<span class="t">[${l.t}]</span><span class="lvl-${l.level}">${escapeHtml(l.m)}</span>`;
-      box.appendChild(d);
-    });
-    while(box.children.length>500)box.removeChild(box.firstChild);
-    box.scrollTop=box.scrollHeight;
-
-    lastSpeedSeries=sp||[];
-    drawChart(lastSpeedSeries);
+    await refreshUnifiedDashboard();
   }catch(e){}
 }
 
@@ -2263,14 +2875,14 @@ async function refreshFiles(){
         stCell="<span class='pending-tag'>待下载</span>";
       }
       return `<tr>
-        <td style="max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${escapeHtml(f.file||f.doc_id)}">${escapeHtml(f.title||f.file||f.doc_id)}</td>
-        <td>${escapeHtml(f.court||"—")}</td>
+        <td class="col-title" data-tooltip="${escapeHtml(f.file||f.doc_id)}">${escapeHtml(f.title||f.file||f.doc_id)}</td>
+        <td class="col-wide">${escapeHtml(f.court||"—")}</td>
         <td style="font-family:monospace;font-size:12px">${escapeHtml(f.case_no||"—")}</td>
         <td>${f.date||"—"}</td>
         <td>${escapeHtml(f.keyword||"supreme")}</td>
         <td>${size}</td>
         <td style="font-size:12px;color:var(--text-muted)">${(f.ts||"—").slice(5,16)}</td>
-        <td>${stCell}</td>
+        <td class="col-wide">${stCell}</td>
       </tr>`
     }).join("");
   }
@@ -2286,7 +2898,7 @@ function toggleSearchForm(forceShow){
   const btn=document.getElementById("toggleFormBtn");
   const show=forceShow!==undefined?!!forceShow:(card.style.display==="none");
   card.style.display=show?"":"none";
-  if(btn) btn.innerHTML=show?"🔎 收起搜索条件 ▲":"🔎 展开搜索条件 ▼";
+  if(btn) btn.innerHTML=show?"收起搜索条件 ▲":"展开搜索条件 ▼";
 }
 function updateFilterSummary(){
   const el=document.getElementById("filterSummary");
@@ -2337,8 +2949,14 @@ function updateAuthBar(){
 
 /* ===== Init ===== */
 (async function init(){
+  // Restore tab + sub-tab + filter params immediately before async dict requests
+  const savedHash = location.hash || localStorage.getItem("w-last-tab") || "#search";
+  if(!location.hash && savedHash) history.replaceState(null,"",savedHash);
+  const parsed = _parseHash();
+  showTab(parsed.tab || "search", parsed.sub, true);
+
   // 初始化所有下拉组件（从 /api/dic 加载官网字典）
-  await initModernSelects();
+  try{ await initModernSelects(); }catch(e){}
   initKeywordTips();
   DP.start = new SmartDate('dp_start','start');
   DP.end = new SmartDate('dp_end','end');
@@ -2347,10 +2965,6 @@ function updateAuthBar(){
   // 默认把搜索条件完全收起，顶栏保持单栏紧凑
   toggleSearchForm(false);
   updateFilterSummary();
-
-  // restore tab
-  const t=location.hash.slice(1);
-  showTab(t&&TABS[t]?t:"search");
 
   // Load saved auth status (never put masked "..." cookie into #cfgCookie)
   try{
@@ -2380,7 +2994,7 @@ function updateAuthBar(){
   document.getElementById("lfFlxz").addEventListener("change",()=>{lawFilePage=1;refreshLawFiles()});
   document.getElementById("lfStatus").addEventListener("change",()=>{lawFilePage=1;refreshLawFiles()});
   window.addEventListener("resize",()=>{ if(currentTab==="dashboard") drawChart(lastSpeedSeries); });
-})().catch(()=>{});
+})().catch(err=>{ console.error("zhiku-dl init error:", err); });
 
 /* ===== 国家法律法规数据库 (flk.npc.gov.cn) ===== */
 function _getLawSxx(){
@@ -2447,14 +3061,14 @@ function renderLawResults(){
         ? `<a href="/laws_downloads/${encodeURIComponent(it.rel_file).replace(/%2F/g,'/')}" class="badge b-done" style="text-decoration:none" title="点击下载本地 .docx">✓ 已下载</a>`
         : `<span class="badge" style="background:var(--surface-hover);color:var(--text-muted)">未下载</span>`;
       return `<tr>
-        <td><input type="checkbox" ${checked} onchange="toggleLawItem(${idx}, this.checked)"></td>
-        <td style="font-weight:500">${escapeHtml(it.title)}</td>
+        <td class="check"><input type="checkbox" ${checked} onchange="toggleLawItem(${idx}, this.checked)"></td>
+        <td class="col-title">${escapeHtml(it.title)}</td>
         <td><span style="font-size:12px;color:var(--text-muted)">${escapeHtml(it.flxz)}</span></td>
-        <td style="font-size:12px;color:var(--text-muted)">${escapeHtml(it.zdjgName||"—")}</td>
+        <td class="col-wide" style="font-size:12px;color:var(--text-muted)">${escapeHtml(it.zdjgName||"—")}</td>
         <td style="font-size:12px;font-variant-numeric:tabular-nums">${escapeHtml(it.gbrq||"—")}</td>
         <td style="font-size:12px;font-variant-numeric:tabular-nums">${escapeHtml(it.sxrq||"—")}</td>
-        <td>${_sxxBadge(it.sxx, it.sxx_label)}</td>
-        <td>${stHtml}</td>
+        <td class="col-free">${_sxxBadge(it.sxx, it.sxx_label)}</td>
+        <td class="col-free">${stHtml}</td>
       </tr>`;
     }).join("");
   }
@@ -2492,7 +3106,7 @@ function toggleLawAllOnPage(checked){
 }
 function updateLawSelBtn(){
   const btn=document.getElementById("lawDlSelectedBtn");
-  btn.textContent=`📥 下载勾选 (${lawSelected.size})`;
+  btn.textContent=`下载勾选 (${lawSelected.size})`;
   btn.disabled = lawSelected.size===0;
 }
 function _lawCommonOpts(){
@@ -2516,7 +3130,7 @@ async function startLawQueryDownload(){
   if(lawTotal<=0) return;
   const opts=_lawCommonOpts();
   const limTxt = opts.limit>0 ? `前 ${opts.limit} 条` : `全部 ${lawTotal.toLocaleString()} 条`;
-  if(!confirm(`确认按当前筛选条件批量下载 ${limTxt} 法律法规 (.docx)？\n已存在于本地的文件会自动跳过（断点续传）。`)) return;
+  if(!(await uiConfirm({title:"批量下载法律法规", msg:`确认按当前筛选条件批量下载 ${limTxt} 法律法规 (.docx)？\n已存在于本地的文件会自动跳过（断点续传）。`, okText:"开始下载"}))) return;
   const d=await fetch("/api/laws/download",{
     method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({
@@ -2535,7 +3149,7 @@ async function startLawQueryDownload(){
 async function startLawFullDownload(){
   const opts=_lawCommonOpts();
   const limTxt = opts.limit>0 ? `测试模式：仅下载前 ${opts.limit} 条` : "全量国家法律法规数据库（约 3 万余条 .docx）";
-  if(!confirm(`确认启动下载：${limTxt}？\n支持自动分类归档、断点续传、随时暂停或停止。`)) return;
+  if(!(await uiConfirm({title:"全量下载法规库", msg:`确认启动下载：${limTxt}？\n支持自动分类归档、断点续传、随时暂停或停止。`, okText:"启动下载"}))) return;
   const d=await fetch("/api/laws/download",{
     method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({mode:"full", ...opts})
@@ -2600,13 +3214,20 @@ async function pollLawStatus(){
 }
 
 /* ===== 文件管理：诉讼案例 / 法律法规切换 ===== */
-function switchFileSource(src){
+function switchFileSource(src, skipHash=false){
   fileSource = src;
-  document.getElementById("fileTabCases").className = "btn btn-sm " + (src==="cases"?"btn-primary":"btn-secondary");
-  document.getElementById("fileTabLaws").className = "btn btn-sm " + (src==="laws"?"btn-primary":"btn-secondary");
+  if(!skipHash && currentTab==="files"){
+    history.replaceState(null,"",`#files/${src}`);
+    localStorage.setItem("w-last-tab", location.hash);
+  }
+  document.getElementById("fileTabCases").className = "ant-tab-btn" + (src==="cases"?" active":"");
+  document.getElementById("fileTabLaws").className = "ant-tab-btn" + (src==="laws"?" active":"");
+  document.getElementById("fileTabFin").className = "ant-tab-btn" + (src==="fin"?" active":"");
   document.getElementById("filesCasesPanel").style.display = src==="cases" ? "" : "none";
   document.getElementById("filesLawsPanel").style.display = src==="laws" ? "" : "none";
+  document.getElementById("filesFinPanel").style.display = src==="fin" ? "" : "none";
   if(src==="laws") refreshLawFiles();
+  else if(src==="fin") refreshFinFiles();
   else refreshFiles();
 }
 async function refreshLawFiles(){
@@ -2637,14 +3258,14 @@ async function refreshLawFiles(){
           ? `<a href="/laws_downloads/${encodeURIComponent(it.file).replace(/%2F/g,'/')}" class="badge b-done" style="text-decoration:none">📥 下载 .docx</a>`
           : `<span class="badge b-fail" title="${escapeHtml(it.err||'')}">失败: ${escapeHtml((it.err||'').slice(0,30))}</span>`;
         return `<tr>
-          <td style="font-weight:500">${escapeHtml(it.title)}</td>
+          <td class="col-title">${escapeHtml(it.title)}</td>
           <td style="font-size:12px;color:var(--text-muted)">${escapeHtml(it.flxz||"—")}</td>
-          <td style="font-size:12px;color:var(--text-muted)">${escapeHtml(it.zdjg_name||"—")}</td>
+          <td class="col-wide" style="font-size:12px;color:var(--text-muted)">${escapeHtml(it.zdjg_name||"—")}</td>
           <td style="font-size:12px">${escapeHtml(it.gbrq||"—")}</td>
-          <td>${_sxxBadge(it.sxx, it.sxx_label)}</td>
+          <td class="col-free">${_sxxBadge(it.sxx, it.sxx_label)}</td>
           <td style="font-size:12px">${it.size_k?it.size_k+" KB":"—"}</td>
           <td style="font-size:12px;color:var(--text-faint)">${escapeHtml(it.ts||"—")}</td>
-          <td>${op}</td>
+          <td class="col-free">${op}</td>
         </tr>`;
       }).join("");
     }
@@ -2664,6 +3285,737 @@ async function refreshLawFiles(){
     addBtn("下一页",Math.min(totalPages,lawFilePage+1),lawFilePage>=totalPages);
   }catch(e){}
 }
+/* ===== 新板块：财经公告 / 准则政策 / 证监会交易所 / 专利 / 同步 ===== */
+let _finMetaReady = null;
+async function loadFinMeta(){
+  if(finMeta) return finMeta;
+  if(!_finMetaPromise){
+    _finMetaPromise = fetch("/api/fin/meta").then(r=>r.json()).then(data=>{
+      finMeta = data;
+      const cnCat = document.getElementById("cnCategory");
+      if(cnCat && !cnCat.options.length){
+        cnCat.innerHTML = finMeta.cninfo_categories.map(c=>`<option value="${c.key}">${escapeHtml(c.label)}</option>`).join("");
+      }
+      const stdSel = document.getElementById("stdChannel");
+      if(stdSel && !stdSel.options.length){
+        stdSel.innerHTML = finMeta.standards_channels.map(c=>`<option value="${c.key}">[${escapeHtml(c.issuer)}] ${escapeHtml(c.label)}</option>`).join("");
+      }
+      const patPolSel = document.getElementById("patPolChannel");
+      if(patPolSel && !patPolSel.options.length){
+        patPolSel.innerHTML = finMeta.cnipa_policy_channels.map(c=>`<option value="${c.key}">${escapeHtml(c.label)}</option>`).join("");
+      }
+      populateRegChannels();
+      return finMeta;
+    }).catch(e=>{
+      _finMetaPromise = null;
+      throw e;
+    });
+  }
+  return _finMetaPromise;
+}
+
+function toggleCheckAll(cls, checked){
+  document.querySelectorAll("."+cls).forEach(cb=>cb.checked=checked);
+}
+function resetCheckAll(cls){
+  const el=document.getElementById(cls+"All");
+  if(el) el.checked=false;
+}
+function syncCheckAll(cls){
+  const all=[...document.querySelectorAll("."+cls)];
+  const el=document.getElementById(cls+"All");
+  if(el) el.checked = all.length>0 && all.every(cb=>cb.checked);
+}
+function populateRegChannels(){
+  if(!finMeta) return;
+  const sel = document.getElementById("regChannel");
+  if(!sel) return;
+  const opts = regOrg==="csrc" ? finMeta.csrc_channels : finMeta.exchange_channels.filter(c=>c.exchange===regOrg);
+  sel.innerHTML = opts.map(c=>`<option value="${c.key}">${escapeHtml(c.label)}</option>`).join("");
+  if(sel.options.length && ![...sel.options].some(o=>o.value===sel.value)){
+    sel.selectedIndex = 0;
+  }
+}
+
+function setCnDateRange(days){
+  const end = new Date();
+  const start = new Date(Date.now() - days*86400000);
+  document.getElementById("cnStartDate").value = start.toISOString().slice(0,10);
+  document.getElementById("cnEndDate").value = end.toISOString().slice(0,10);
+}
+
+let _cnSuggestTimer=null;
+function onCnStockInput(){
+  clearTimeout(_cnSuggestTimer);
+  const q = document.getElementById("cnStockInput").value.trim();
+  const box = document.getElementById("cnStockSuggest");
+  if(!q){ document.getElementById("cnStockParam").value=""; box.style.display="none"; return; }
+  _cnSuggestTimer = setTimeout(async()=>{
+    const d = await fetch("/api/fin/cninfo/stocks?q="+encodeURIComponent(q)).then(r=>r.json());
+    if(!d.items || !d.items.length){ box.style.display="none"; return; }
+    box.style.display="";
+    box.innerHTML = d.items.map(s=>`<div style="padding:6px 10px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--border)" onclick="pickCnStock('${s.stock_param}','${escapeHtml(s.code)} ${escapeHtml(s.name)}','${s.market}')">${escapeHtml(s.code)} · ${escapeHtml(s.name)}</div>`).join("");
+  }, 200);
+}
+function pickCnStock(param, label, market){
+  document.getElementById("cnStockParam").value = param;
+  document.getElementById("cnStockInput").value = label;
+  document.getElementById("cnColumn").value = market || "szse";
+  document.getElementById("cnStockSuggest").style.display="none";
+}
+
+function _cnParams(){
+  return {
+    stock: document.getElementById("cnStockParam").value.trim(),
+    column: document.getElementById("cnColumn").value,
+    category: document.getElementById("cnCategory").value,
+    searchkey: document.getElementById("cnKeyword").value.trim(),
+    start_date: document.getElementById("cnStartDate").value,
+    end_date: document.getElementById("cnEndDate").value,
+    exclude_summary: document.getElementById("cnExSum").checked,
+    exclude_english: document.getElementById("cnExEng").checked,
+    exclude_cancelled: document.getElementById("cnExCan").checked,
+  };
+}
+
+async function searchCninfo(){
+  const pageSize = parseInt(document.getElementById("cnPageSize")?.value || "30", 10);
+  const p = _cnParams();
+  _setHashQuery({
+    stock: p.stock,
+    stockLabel: document.getElementById("cnStockInput").value.trim(),
+    col: p.column,
+    cat: p.category,
+    kw: p.searchkey,
+    sd: p.start_date,
+    ed: p.end_date,
+    size: pageSize===30?"":pageSize,
+    page: cnPage===1?"":cnPage,
+  });
+  const body = { ...p, page_num: cnPage, page_size: pageSize };
+  const tb = document.getElementById("cnTbody");
+  tb.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text-muted)">正在检索巨潮资讯网...</td></tr>`;
+  const d = await fetch("/api/fin/cninfo/search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>r.json());
+  if(!d.ok){ toast(d.msg||"检索失败","error"); tb.innerHTML=`<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--danger)">${escapeHtml(d.msg)}</td></tr>`; return; }
+  cnItems = d.items || [];
+  resetCheckAll("cnCheck");
+  const total = d.total || 0;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  document.getElementById("cnCountInfo").textContent = `共 ${total} 条公告`;
+  tb.innerHTML = cnItems.length ? cnItems.map((it,i)=>`<tr><td class="check"><input type="checkbox" class="cnCheck" data-idx="${i}" onchange="syncCheckAll('cnCheck')"></td><td>${escapeHtml(it.secCode)}</td><td>${escapeHtml(it.secName)}</td><td class="col-title"><a href="${escapeHtml(it.file_url)}" target="_blank">${escapeHtml(it.title)}</a></td><td>${escapeHtml(it.pub_date)}</td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text-faint)">未找到匹配公告</td></tr>`;
+  document.getElementById("cnPgInfo").textContent = `第 ${cnPage} / ${totalPages} 页 · 每页 ${pageSize} 条`;
+  const pg = document.getElementById("cnPgBtns"); pg.innerHTML="";
+  [["上一页",Math.max(1,cnPage-1),cnPage<=1],["下一页",cnPage+1,cnPage>=totalPages]].forEach(([t,p,dis])=>{
+    const b=document.createElement("button"); b.className="pg-btn"; b.textContent=t; b.disabled=dis; b.onclick=()=>{cnPage=p;searchCninfo();}; pg.appendChild(b);
+  });
+}
+
+async function dlCninfoSelected(){
+  const sel = [...document.querySelectorAll(".cnCheck:checked")].map(cb=>cnItems[+cb.dataset.idx]).filter(Boolean);
+  if(!sel.length) return toast("请先勾选要下载的公告","warning");
+  const d = await fetch("/api/fin/cninfo/download",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:sel})}).then(r=>r.json());
+  toast(d.ok?"已加入下载队列，可在「实时监控」查看进度":"提交失败","success"); if(d.ok) pollFinStatus();
+}
+async function dlCninfoQuery(){
+  const d = await fetch("/api/fin/cninfo/download",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(_cnParams())}).then(r=>r.json());
+  toast(d.ok?"已加入全量下载队列，可在「实时监控」查看进度":"提交失败","success"); if(d.ok) pollFinStatus();
+}
+async function favCninfoSub(){
+  const p = _cnParams();
+  const name = (document.getElementById("cnStockInput").value.trim() || "全市场") + " · " + (document.getElementById("cnCategory").selectedOptions[0]?.textContent || "公告");
+  const d = await fetch("/api/fin/subscriptions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,domain:"cninfo",source:"cninfo",params:p})}).then(r=>r.json());
+  toast(d.ok?(d.created?"已收藏到「常用检索收藏」":"该检索条件已在收藏列表中"):"收藏失败", d.ok?"success":"error");
+}
+
+/* ===== 财会与评估准则 ===== */
+function toggleStdPacks(forceShow){
+  const panel = document.getElementById("stdPackPanel");
+  const btn = document.getElementById("stdPackToggleBtn");
+  if(!panel || !btn) return;
+  const show = forceShow !== undefined ? !!forceShow : (panel.style.display === "none");
+  panel.style.display = show ? "" : "none";
+  btn.textContent = show ? "收起归档包 ▲" : "一键归档包 (3) ▼";
+}
+async function searchStandards(){
+  const ck = document.getElementById("stdChannel").value;
+  const kw = document.getElementById("stdKeyword").value.trim();
+  const dn = document.getElementById("stdDocNo").value.trim();
+  _setHashQuery({ch:ck, kw, dn, page:stdPage===1?"":stdPage});
+  const tb = document.getElementById("stdTbody");
+  tb.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text-muted)">正在加载栏目列表...</td></tr>`;
+  const d = await fetch("/api/fin/standards/search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({channel_key:ck,page:stdPage,keyword:kw,doc_no:dn})}).then(r=>r.json());
+  if(!d.ok){ tb.innerHTML=`<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--danger)">${escapeHtml(d.msg)}</td></tr>`; return; }
+  stdItems = d.items || [];
+  resetCheckAll("stdCheck");
+  document.getElementById("stdCountInfo").textContent = `本页源站共 ${d.raw_count||0} 条，当前条件匹配 ${stdItems.length} 条`;
+  tb.innerHTML = stdItems.length ? stdItems.map((it,i)=>`<tr><td class="check"><input type="checkbox" class="stdCheck" data-idx="${i}" onchange="syncCheckAll('stdCheck')"></td><td class="col-title"><a href="${escapeHtml(it.detail_url)}" target="_blank">${escapeHtml(it.title)}</a></td><td>${escapeHtml(it.doc_no||"—")}</td><td class="col-wide">${escapeHtml(it.issuer)}</td><td>${escapeHtml(it.pub_date||"—")}</td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text-faint)">本页无匹配记录</td></tr>`;
+  document.getElementById("stdPgInfo").textContent = `第 ${stdPage} 页 · 本页展示 ${stdItems.length} 条`;
+  const pg = document.getElementById("stdPgBtns"); pg.innerHTML="";
+  [["上一页",Math.max(1,stdPage-1),stdPage<=1],["下一页",stdPage+1,d.raw_count===0]].forEach(([t,p,dis])=>{
+    const b=document.createElement("button"); b.className="pg-btn"; b.textContent=t; b.disabled=dis; b.onclick=()=>{stdPage=p;searchStandards();}; pg.appendChild(b);
+  });
+}
+async function dlStandardsPack(pack){
+  const d = await fetch("/api/fin/standards/download",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pack})}).then(r=>r.json());
+  toast(d.ok?"一键包已加入下载队列，可在「下载实时进度」查看":"提交失败","success"); if(d.ok) pollFinStatus();
+}
+async function dlStandardsChannel(){
+  const ck = document.getElementById("stdChannel").value;
+  const d = await fetch("/api/fin/standards/download",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({channel_key:ck,keyword:document.getElementById("stdKeyword").value.trim(),doc_no:document.getElementById("stdDocNo").value.trim()})}).then(r=>r.json());
+  toast(d.ok?"已加入批量下载队列，可在「下载实时进度」查看":"提交失败","success"); if(d.ok) pollFinStatus();
+}
+async function dlStandardsSelected(){
+  const sel = [...document.querySelectorAll(".stdCheck:checked")].map(cb=>stdItems[+cb.dataset.idx]).filter(Boolean);
+  if(!sel.length) return toast("请先勾选要下载的条目","warning");
+  const d = await fetch("/api/fin/standards/download",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:sel})}).then(r=>r.json());
+  toast(d.ok?"已加入下载队列，可在「下载实时进度」查看":"提交失败","success"); if(d.ok) pollFinStatus();
+}
+async function favStandardsSub(){
+  const ck = document.getElementById("stdChannel").value;
+  const kw = document.getElementById("stdKeyword").value.trim();
+  const dn = document.getElementById("stdDocNo").value.trim();
+  const name = (document.getElementById("stdChannel").selectedOptions[0]?.textContent || ck) + (kw?` (${kw})`:"");
+  const d = await fetch("/api/fin/subscriptions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,domain:"standards",source:"mof_cas",params:{channel_key:ck,keyword:kw,doc_no:dn}})}).then(r=>r.json());
+  toast(d.ok?"已收藏到「常用检索收藏」":"收藏失败","success");
+}
+
+/* ===== 证监会与三大交易所 ===== */
+function switchRegOrg(org, skipHash=false, restoreParams=null){
+  regOrg = org;
+  if(!skipHash) regPage = 1;
+  if(!skipHash && currentTab==="regulators"){
+    history.replaceState(null,"",`#regulators/${org}`);
+    localStorage.setItem("w-last-tab", location.hash);
+  }
+  document.querySelectorAll(".reg-org-btn").forEach(b=>b.className="ant-tab-btn reg-org-btn"+(b.dataset.org===org?" active":""));
+  populateRegChannels();
+  if(restoreParams) _applyHashControls("regulators", org, restoreParams);
+  if(document.getElementById("regChannel").selectedIndex < 0 && document.getElementById("regChannel").options.length > 0){
+    document.getElementById("regChannel").selectedIndex = 0;
+  }
+  searchRegulators();
+}
+async function searchRegulators(){
+  const ck = document.getElementById("regChannel").value;
+  const kw = document.getElementById("regKeyword").value.trim();
+  const pageSize = parseInt(document.getElementById("regPageSize")?.value || "20", 10);
+  _setHashQuery({ch:ck, kw, size:pageSize===20?"":pageSize, page:regPage===1?"":regPage});
+  const tb = document.getElementById("regTbody");
+  tb.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text-muted)">正在加载...</td></tr>`;
+  const d = await fetch("/api/fin/regulators/search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({org:regOrg,channel_key:ck,page:regPage,page_size:pageSize,keyword:kw})}).then(r=>r.json());
+  if(!d.ok){ tb.innerHTML=`<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--danger)">${escapeHtml(d.msg)}</td></tr>`; return; }
+  regItems = d.items || [];
+  resetCheckAll("regCheck");
+  const total = d.total || regItems.length;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  document.getElementById("regCountInfo").textContent = `共 ${total} 条`;
+  tb.innerHTML = regItems.length ? regItems.map((it,i)=>`<tr><td class="check"><input type="checkbox" class="regCheck" data-idx="${i}" onchange="syncCheckAll('regCheck')"></td><td class="col-title"><a href="${escapeHtml(it.detail_url)}" target="_blank">${escapeHtml(it.title)}</a></td><td>${escapeHtml(it.doc_no||"—")}</td><td class="col-wide">${escapeHtml(it.issuer)}</td><td>${escapeHtml(it.pub_date||"—")}</td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text-faint)">暂无数据</td></tr>`;
+  document.getElementById("regPgInfo").textContent = `第 ${regPage} / ${totalPages} 页 · 每页 ${pageSize} 条`;
+  const pg = document.getElementById("regPgBtns"); pg.innerHTML="";
+  [["上一页",Math.max(1,regPage-1),regPage<=1],["下一页",regPage+1,regPage>=totalPages]].forEach(([t,p,dis])=>{
+    const b=document.createElement("button"); b.className="pg-btn"; b.textContent=t; b.disabled=dis; b.onclick=()=>{regPage=p;searchRegulators();}; pg.appendChild(b);
+  });
+}
+async function dlRegulatorsChannel(){
+  const ck = document.getElementById("regChannel").value;
+  const d = await fetch("/api/fin/regulators/download",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({org:regOrg,channel_key:ck,keyword:document.getElementById("regKeyword").value.trim()})}).then(r=>r.json());
+  toast(d.ok?"已加入下载队列，可在「下载实时进度」查看":"提交失败","success"); if(d.ok) pollFinStatus();
+}
+async function dlRegulatorsSelected(){
+  const sel = [...document.querySelectorAll(".regCheck:checked")].map(cb=>regItems[+cb.dataset.idx]).filter(Boolean);
+  if(!sel.length) return toast("请先勾选要下载的条目","warning");
+  const d = await fetch("/api/fin/regulators/download",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({org:regOrg,items:sel})}).then(r=>r.json());
+  toast(d.ok?"已加入下载队列，可在「下载实时进度」查看":"提交失败","success"); if(d.ok) pollFinStatus();
+}
+async function favRegulatorsSub(){
+  const ck = document.getElementById("regChannel").value;
+  const kw = document.getElementById("regKeyword").value.trim();
+  const name = `${regOrg.toUpperCase()} · ` + (document.getElementById("regChannel").selectedOptions[0]?.textContent || ck) + (kw?` (${kw})`:"");
+  const d = await fetch("/api/fin/subscriptions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,domain:"regulators",source:regOrg,params:{channel_key:ck,keyword:kw}})}).then(r=>r.json());
+  toast(d.ok?"已收藏到「常用检索收藏」":"收藏失败","success");
+}
+
+/* ===== 专利与知识产权 ===== */
+function switchPatSub(sub, skipHash=false){
+  patSub = sub;
+  if(!skipHash && currentTab==="patents"){
+    history.replaceState(null,"",`#patents/${sub}`);
+    localStorage.setItem("w-last-tab", location.hash);
+  }
+  document.getElementById("patTabSearch").className="ant-tab-btn"+(sub==="search"?" active":"");
+  document.getElementById("patTabPolicy").className="ant-tab-btn"+(sub==="policy"?" active":"");
+  document.getElementById("patSearchFilter").style.display=sub==="search"?"":"none";
+  document.getElementById("patPolicyFilter").style.display=sub==="policy"?"":"none";
+  document.getElementById("patSearchPanel").style.display=sub==="search"?"":"none";
+  document.getElementById("patPolicyPanel").style.display=sub==="policy"?"":"none";
+  if(sub==="policy" && !patPolLoadedOnce){ patPolLoadedOnce=true; searchCnipaPolicies(); }
+}
+async function searchPatents(){
+  const pageSize = parseInt(document.getElementById("patPageSize")?.value || "10", 10);
+  const body = {
+    applicant: document.getElementById("patApplicant").value.trim(),
+    keyword: document.getElementById("patKeyword").value.trim(),
+    pub_no: document.getElementById("patPubNo").value.trim(),
+    page_num: patPage,
+    page_size: pageSize,
+  };
+  _setHashQuery({app:body.applicant, pkw:body.keyword, pno:body.pub_no, size:pageSize===10?"":pageSize, page:patPage===1?"":patPage});
+  const tb = document.getElementById("patTbody");
+  tb.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text-muted)">正在检索中国专利公布公告...</td></tr>`;
+  const d = await fetch("/api/fin/patents/search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>r.json());
+  if(!d.ok){ tb.innerHTML=`<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--danger)">${escapeHtml(d.msg)}</td></tr>`; return; }
+  patItems = d.items || [];
+  resetCheckAll("patCheck");
+  const total = d.total || 0;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  document.getElementById("patCountInfo").textContent = `共 ${total} 件专利`;
+  tb.innerHTML = patItems.length ? patItems.map((it,i)=>`<tr><td class="check"><input type="checkbox" class="patCheck" data-idx="${i}" onchange="syncCheckAll('patCheck')"></td><td>${escapeHtml(it.pub_no)}</td><td class="col-title">${escapeHtml(it.title)}</td><td class="col-wide">${escapeHtml(it.applicant)}</td><td>${escapeHtml(it.pub_date||"—")}</td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text-faint)">未找到匹配专利</td></tr>`;
+  document.getElementById("patPgInfo").textContent = `第 ${patPage} / ${totalPages} 页 · 每页 ${pageSize} 条`;
+  const pg = document.getElementById("patPgBtns"); pg.innerHTML="";
+  [["上一页",Math.max(1,patPage-1),patPage<=1],["下一页",patPage+1,patPage>=totalPages]].forEach(([t,p,dis])=>{
+    const b=document.createElement("button"); b.className="pg-btn"; b.textContent=t; b.disabled=dis; b.onclick=()=>{patPage=p;searchPatents();}; pg.appendChild(b);
+  });
+}
+async function favPatentSub(){
+  const applicant = document.getElementById("patApplicant").value.trim();
+  const keyword = document.getElementById("patKeyword").value.trim();
+  const pub_no = document.getElementById("patPubNo").value.trim();
+  if(!applicant && !keyword && !pub_no) return toast("请先填写申请人、关键词或公开号再收藏","warning");
+  const name = `专利 · ${applicant||keyword||pub_no}`;
+  const d = await fetch("/api/fin/subscriptions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,domain:"patents",source:"cnipa_patent",params:{applicant,keyword,pub_no}})}).then(r=>r.json());
+  toast(d.ok?"已收藏到「常用检索收藏」":"收藏失败","success");
+}
+async function dlPatentSelected(){
+  const sel = [...document.querySelectorAll(".patCheck:checked")].map(cb=>patItems[+cb.dataset.idx]).filter(Boolean);
+  if(!sel.length) return toast("请先勾选专利","warning");
+  const d = await fetch("/api/fin/patents/download",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:sel,applicant:document.getElementById("patApplicant").value.trim()})}).then(r=>r.json());
+  toast(d.ok?"已加入温和排队下载，可在「下载实时进度」查看":"提交失败","success"); if(d.ok) pollFinStatus();
+}
+async function dlPatentNumbers(){
+  const txt = document.getElementById("patBatchNums").value.trim();
+  const bn = document.getElementById("patBatchName").value.trim() || "批量公开号";
+  const d = await fetch("/api/fin/patents/download",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pub_numbers_text:txt,batch_name:bn})}).then(r=>r.json());
+  toast(d.ok?"已加入下载队列，可在「下载实时进度」查看":(d.msg||"提交失败"), d.ok?"success":"error"); if(d.ok) pollFinStatus();
+}
+async function searchCnipaPolicies(){
+  const ck = document.getElementById("patPolChannel").value;
+  const kw = document.getElementById("patPolKw").value.trim();
+  _setHashQuery({ch:ck, kw});
+  const tb = document.getElementById("patPolTbody");
+  const d = await fetch("/api/fin/patents/policy_search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({channel_key:ck,keyword:kw})}).then(r=>r.json());
+  if(!d.ok){ tb.innerHTML=`<tr><td colspan="4" style="text-align:center;padding:24px;color:var(--danger)">${escapeHtml(d.msg)}</td></tr>`; return; }
+  patPolItems = d.items || [];
+  resetCheckAll("patPolCheck");
+  tb.innerHTML = patPolItems.length ? patPolItems.map((it,i)=>`<tr><td class="check"><input type="checkbox" class="patPolCheck" data-idx="${i}" onchange="syncCheckAll('patPolCheck')"></td><td class="col-title"><a href="${escapeHtml(it.detail_url)}" target="_blank">${escapeHtml(it.title)}</a></td><td>${escapeHtml(it.doc_no||"—")}</td><td>${escapeHtml(it.pub_date||"—")}</td></tr>`).join("") : `<tr><td colspan="4" style="text-align:center;padding:24px;color:var(--text-faint)">暂无数据</td></tr>`;
+}
+async function dlCnipaPack(){
+  const d = await fetch("/api/fin/patents/policy_download",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pack:"cnipa_guides"})}).then(r=>r.json());
+  toast(d.ok?"一键包已加入下载队列，可在「下载实时进度」查看":"提交失败","success"); if(d.ok) pollFinStatus();
+}
+async function dlCnipaSelected(){
+  const sel = [...document.querySelectorAll(".patPolCheck:checked")].map(cb=>patPolItems[+cb.dataset.idx]).filter(Boolean);
+  if(!sel.length) return toast("请先勾选条目","warning");
+  const d = await fetch("/api/fin/patents/policy_download",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:sel})}).then(r=>r.json());
+  toast(d.ok?"已加入下载队列，可在「下载实时进度」查看":"提交失败","success"); if(d.ok) pollFinStatus();
+}
+async function favCnipaSub(){
+  const ck = document.getElementById("patPolChannel").value;
+  const kw = document.getElementById("patPolKw").value.trim();
+  const name = "国知局 · " + (document.getElementById("patPolChannel").selectedOptions[0]?.textContent || ck) + (kw?` (${kw})`:"");
+  const d = await fetch("/api/fin/subscriptions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,domain:"patents",source:"cnipa_policy",params:{channel_key:ck,keyword:kw}})}).then(r=>r.json());
+  toast(d.ok?"已收藏到「常用检索收藏」":"收藏失败","success");
+}
+
+const DOMAIN_NAMES = {
+  cninfo: "上市公司公告",
+  standards: "财会与评估准则",
+  regulators: "证监会与交易所",
+  patents: "专利与知识产权",
+  sync: "常用检索收藏",
+};
+
+function _describeSub(s){
+  const p = s.params || {};
+  const parts = [];
+  if(p.stock) parts.push("公司: " + p.stock);
+  if(p.category) parts.push("分类: " + p.category);
+  if(p.channel_key) parts.push("栏目: " + p.channel_key);
+  if(p.applicant) parts.push("申请人: " + p.applicant);
+  if(p.pub_no) parts.push("公开号: " + p.pub_no);
+  if(p.searchkey || p.keyword) parts.push("关键词: " + (p.searchkey || p.keyword));
+  if(p.doc_no) parts.push("文号: " + p.doc_no);
+  if(p.start_date || p.end_date) parts.push(`日期: ${p.start_date||"不限"}~${p.end_date||"今"}`);
+  return parts.join(" · ") || "默认全量条件";
+}
+
+/* ===== 常用同步收藏列表 & 统一实时监控 ===== */
+async function loadSubs(){
+  const d = await fetch("/api/fin/subscriptions").then(r=>r.json());
+  const tb = document.getElementById("subTbody");
+  if(!tb) return;
+  const items = d.items || [];
+  tb.innerHTML = items.length ? items.map(s=>`
+    <tr>
+      <td><span style="font-size:12px;padding:2px 8px;border-radius:999px;background:var(--primary-bg);color:var(--primary)">${escapeHtml(DOMAIN_NAMES[s.domain]||s.domain)}</span></td>
+      <td class="col-wide" style="font-weight:500">${escapeHtml(s.name)}</td>
+      <td class="col-wide" style="font-size:12px;color:var(--text-muted)">${escapeHtml(_describeSub(s))}</td>
+      <td style="font-size:12px;color:var(--text-muted)">${escapeHtml(s.last_sync_at||"尚未同步")}</td>
+      <td style="font-size:12px">${s.last_new_count||0} 份</td>
+      <td class="col-free">
+        <div style="display:flex;gap:6px;white-space:nowrap">
+          <button class="btn btn-primary btn-sm" onclick="syncOneSub('${s.sub_id}', false)">立即同步</button>
+          <button class="btn btn-secondary btn-sm" onclick="syncOneSub('${s.sub_id}', true)" title="从头核对本地文件并补齐缺失">全量补漏</button>
+          <button class="btn btn-secondary btn-sm" onclick="delSub('${s.sub_id}')">删除</button>
+        </div>
+      </td>
+    </tr>`).join("") : `<tr><td colspan="6" style="text-align:center;padding:36px;color:var(--text-faint)">暂无收藏的常用同步，请在各下载页点击「收藏条件」</td></tr>`;
+}
+async function syncAllSubs(){
+  const d = await fetch("/api/fin/subscriptions/sync",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({})}).then(r=>r.json());
+  toast(d.ok?"已开始增量同步，正在跳转「实时监控」...":(d.msg||"无法同步"), d.ok?"success":"warning");
+  if(d.ok){ showTab("dashboard"); }
+}
+async function syncOneSub(sub_id, force_full=false){
+  const d = await fetch("/api/fin/subscriptions/sync",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sub_id, force_full})}).then(r=>r.json());
+  toast(d.ok?(force_full?"已开始全量核对补漏，正在跳转「下载实时进度」...":"已开始同步，正在跳转「下载实时进度」..."):(d.msg||"无法同步"), d.ok?"success":"warning");
+  if(d.ok){ showTab("dashboard"); }
+}
+async function delSub(sub_id){
+  await fetch("/api/fin/subscriptions/delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sub_id})});
+  loadSubs();
+}
+async function cancelFinQueued(task_id){
+  await fetch("/api/fin/queue/cancel",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task_id})});
+  refreshUnifiedDashboard();
+}
+async function finCtrl(act){
+  await fetch("/api/fin/"+act,{method:"POST"});
+  refreshUnifiedDashboard();
+}
+async function clearAllLogs(){
+  await Promise.all([
+    fetch("/api/fin/clear_logs",{method:"POST"}),
+    fetch("/api/clear_logs",{method:"POST"}),
+    fetch("/api/laws/clear_logs",{method:"POST"}),
+  ]);
+  refreshUnifiedDashboard();
+}
+
+async function refreshUnifiedDashboard(){
+  try{
+    const [c, l, f] = await Promise.all([
+      fetch("/api/status").then(r=>r.json()),
+      fetch("/api/laws/status").then(r=>r.json()),
+      fetch("/api/fin/status").then(r=>r.json()),
+    ]);
+    _lastUniState = { cases: c, laws: l, fin: f };
+    renderUnifiedDashboard();
+  }catch(e){}
+}
+
+function renderUnifiedDashboard(){
+  const { cases: c, laws: l, fin: f } = _lastUniState;
+  if(!c || !l || !f) return;
+
+  isTaskRunning = !!c.running;
+  isLawTaskRunning = !!l.running;
+  isFinTaskRunning = !!f.running;
+  _updateStatusBadge(c);
+
+  const runningCnt = (c.running?1:0) + (l.running?1:0) + (f.running?1:0);
+  const doneSum = (c.done||0) + (l.done||0) + (f.done||0);
+  const skipSum = (c.already||0) + (l.already||0) + (f.already||0);
+  const failSum = (c.failed||0) + (l.failed||0) + (f.failed||0);
+  const qSum = (c.queue||[]).length + (f.queue||[]).length;
+
+  const elRun = document.getElementById("uniRunning");
+  if(!elRun) return;
+  elRun.textContent = runningCnt;
+  document.getElementById("uniSubStatus").textContent = runningCnt ? `${runningCnt} 个通道正在下载` : "全部空闲";
+  document.getElementById("uniDone").textContent = doneSum;
+  document.getElementById("uniSkipped").textContent = `已跳过 ${skipSum} 条重复`;
+  document.getElementById("uniQueued").textContent = qSum;
+  document.getElementById("uniFailed").textContent = failSum;
+
+  const rows = [];
+  // 1. 新板块 (公告/准则/监管/专利)
+  if(f.running || f.label){
+    const fProc = (f.done||0) + (f.already||0) + (f.failed||0);
+    const fTot = f.target || 0;
+    const fPct = fTot > 0 ? Math.min(100, Math.round(fProc / fTot * 100)) : 0;
+    const fTag = DOMAIN_NAMES[f.domain] || "财经/专利";
+    const fBtns = f.running ? `<div style="display:flex;gap:6px;white-space:nowrap">
+      ${f.paused?`<button class="btn btn-primary btn-sm" onclick="finCtrl('resume')">继续</button>`:`<button class="btn btn-secondary btn-sm" onclick="finCtrl('pause')">暂停</button>`}
+      <button class="btn btn-danger btn-sm" onclick="finCtrl('stop')">停止</button>
+    </div>` : `<span style="font-size:12px;color:var(--text-faint)">已结束</span>`;
+    rows.push(`<tr>
+      <td><span class="q-badge">${escapeHtml(fTag)}</span></td>
+      <td class="col-title"><div class="td-ellip" style="font-weight:500">${escapeHtml(f.label||"任务")}</div><div class="td-ellip" style="font-size:12px;color:var(--text-muted)">${escapeHtml(f.current_item||"—")}</div></td>
+      <td class="col-free">
+        <div style="height:6px;background:var(--surface-alt);border-radius:999px;overflow:hidden;margin-bottom:4px"><div style="height:100%;width:${fPct}%;background:var(--primary)"></div></div>
+        <div style="font-size:11px;color:var(--text-muted)">新下 ${f.done||0} · 跳过 ${f.already||0} · 失败 ${f.failed||0} / 共 ${fTot} (${fPct}%)</div>
+      </td>
+      <td style="font-size:12px">${((f.speed_bps||0)/1024).toFixed(1)} KB/s<br><span style="color:var(--text-faint)">${f.eta_sec!=null?"剩 "+f.eta_sec+"s":"—"}</span></td>
+      <td class="col-free">${fBtns}</td>
+    </tr>`);
+  }
+  (f.queue||[]).forEach(q=>{
+    rows.push(`<tr>
+      <td><span class="q-badge">${escapeHtml(DOMAIN_NAMES[q.domain]||q.domain)}</span></td>
+      <td class="col-title">${escapeHtml(q.label)} <span style="font-size:11px;color:var(--text-faint)">(排队中)</span></td>
+      <td class="col-free" style="font-size:12px;color:var(--text-faint)">等待执行</td>
+      <td>—</td>
+      <td class="col-free"><button class="btn btn-ghost btn-sm" onclick="cancelFinQueued('${q.task_id}')">取消</button></td>
+    </tr>`);
+  });
+
+  // 2. 诉讼案例
+  if(c.running || (c.task_id && (c.done||c.target))){
+    const cPct = c.target > 0 ? Math.min(100, Math.round((c.done||0) / c.target * 100)) : 0;
+    const cBtns = c.running ? `<div style="display:flex;gap:6px;white-space:nowrap">
+      ${c.paused?`<button class="btn btn-primary btn-sm" onclick="api('resume');refreshUnifiedDashboard()">继续</button>`:`<button class="btn btn-secondary btn-sm" onclick="api('pause');refreshUnifiedDashboard()">暂停</button>`}
+      <button class="btn btn-danger btn-sm" onclick="api('stop');refreshUnifiedDashboard()">停止</button>
+    </div>` : `<span style="font-size:12px;color:var(--text-faint)">已结束</span>`;
+    rows.push(`<tr>
+      <td><span class="q-badge">诉讼案例</span></td>
+      <td class="col-title"><div class="td-ellip" style="font-weight:500">${escapeHtml(c.keyword||"案例检索下载")}</div><div class="td-ellip" style="font-size:12px;color:var(--text-muted)">${escapeHtml(c.title_match||"—")}</div></td>
+      <td class="col-free">
+        <div style="height:6px;background:var(--surface-alt);border-radius:999px;overflow:hidden;margin-bottom:4px"><div style="height:100%;width:${cPct}%;background:var(--primary)"></div></div>
+        <div style="font-size:11px;color:var(--text-muted)">新下 ${c.done||0} · 跳过 ${c.already||0} · 失败 ${c.failed||0} / 共 ${c.target||0} (${cPct}%)</div>
+      </td>
+      <td style="font-size:12px">${c.speed||0} 条/分<br><span style="color:var(--text-faint)">${escapeHtml(c.eta_str||"—")}</span></td>
+      <td class="col-free">${cBtns}</td>
+    </tr>`);
+  }
+
+  // 3. 法律法规
+  if(l.running || (l.total||0) > 0){
+    const lTot = l.total || 0;
+    const lProc = (l.done||0) + (l.already||0) + (l.failed||0);
+    const lPct = lTot > 0 ? Math.min(100, Math.round(lProc / lTot * 100)) : 0;
+    const lBtns = l.running ? `<div style="display:flex;gap:6px;white-space:nowrap">
+      ${l.paused?`<button class="btn btn-primary btn-sm" onclick="lawControl('resume');refreshUnifiedDashboard()">继续</button>`:`<button class="btn btn-secondary btn-sm" onclick="lawControl('pause');refreshUnifiedDashboard()">暂停</button>`}
+      <button class="btn btn-danger btn-sm" onclick="lawControl('stop');refreshUnifiedDashboard()">停止</button>
+    </div>` : `<span style="font-size:12px;color:var(--text-faint)">已结束</span>`;
+    rows.push(`<tr>
+      <td><span class="q-badge">法律法规</span></td>
+      <td class="col-title"><div class="td-ellip" style="font-weight:500">${escapeHtml(l.desc||"法律法规库")}</div><div class="td-ellip" style="font-size:12px;color:var(--text-muted)">${escapeHtml(l.phase||"")}</div></td>
+      <td class="col-free">
+        <div style="height:6px;background:var(--surface-alt);border-radius:999px;overflow:hidden;margin-bottom:4px"><div style="height:100%;width:${lPct}%;background:var(--primary)"></div></div>
+        <div style="font-size:11px;color:var(--text-muted)">新下 ${l.done||0} · 跳过 ${l.already||0} · 失败 ${l.failed||0} / 共 ${lTot} (${lPct}%)</div>
+      </td>
+      <td style="font-size:12px">${l.speed||0} 条/秒<br><span style="color:var(--text-faint)">${escapeHtml(l.eta_fmt||"—")}</span></td>
+      <td class="col-free">${lBtns}</td>
+    </tr>`);
+  }
+
+  document.getElementById("uniTaskTbody").innerHTML = rows.length ? rows.join("") : `<tr><td colspan="5" style="text-align:center;padding:28px;color:var(--text-faint)">当前暂无下载任务，可在左侧任意板块发起下载</td></tr>`;
+
+  // 合并实时日志（每条日志精确对应所属板块）
+  const filter = document.getElementById("uniLogFilter")?.value || "all";
+  const allLogs = [];
+  (f.logs||[]).forEach(x=>{
+    const dom = x.domain || f.domain || "cninfo";
+    if(filter==="all" || filter===dom){
+      allLogs.push({src: DOMAIN_NAMES[dom] || dom, t:x.ts, m:x.msg, lvl:x.level});
+    }
+  });
+  if(filter==="all" || filter==="cases") (c.logs||[]).forEach(x=>allLogs.push({src:"诉讼案例", t:x.t, m:x.m, lvl:x.level}));
+  if(filter==="all" || filter==="laws") (l.logs||[]).forEach(x=>allLogs.push({src:"法律法规", t:x.t, m:x.m, lvl:x.l}));
+  allLogs.sort((a,b)=>String(a.t).localeCompare(String(b.t)));
+  const logBox = document.getElementById("uniLogBox");
+  if(logBox){
+    logBox.innerHTML = allLogs.slice(-200).map(x=>{
+      const cls = x.lvl==="err"?"lvl-err":x.lvl==="warn"?"lvl-warn":x.lvl==="ok"?"lvl-ok":"";
+      return `<div><span class="t">[${escapeHtml(x.t)}] [${escapeHtml(x.src)}]</span> <span class="${cls}">${escapeHtml(x.m)}</span></div>`;
+    }).join("");
+    logBox.scrollTop = logBox.scrollHeight;
+  }
+}
+
+async function pollFinStatus(){
+  clearTimeout(finPollTimer);
+  try{
+    const s = await fetch("/api/fin/status").then(r=>r.json());
+    isFinTaskRunning = !!s.running;
+    if(currentTab === "dashboard") await refreshUnifiedDashboard();
+    if(!isTaskRunning && !isLawTaskRunning){
+      const dot = document.querySelector(".topbar .status-dot");
+      const txt = document.getElementById("statusTxt");
+      const processed = (s.done||0) + (s.already||0) + (s.failed||0);
+      if(s.running){
+        dot.className = "status-dot " + (s.paused ? "paused" : "running");
+        txt.textContent = s.paused ? "任务已暂停" : `${s.label||"下载中"} (${processed}/${s.target||"?"})`;
+      } else if(dot && !dot.classList.contains("idle")){
+        dot.className = "status-dot idle";
+        txt.textContent = "空闲";
+      }
+    }
+    if(s.running || (s.queue && s.queue.length)) finPollTimer = setTimeout(pollFinStatus, 1500);
+  }catch(e){}
+}
+
+async function refreshFinFiles(){
+  const domain = document.getElementById("finFDomain").value;
+  const q = document.getElementById("finFSearch").value.trim();
+  const status = document.getElementById("finFStatus").value;
+  const pageSize = parseInt(document.getElementById("finFPageSize")?.value || "30", 10);
+  if(currentTab==="files" && fileSource==="fin"){
+    _setHashQuery({domain, q, status, size:pageSize===30?"":pageSize, page:finFilePage===1?"":finFilePage});
+  }
+  const d = await fetch(`/api/fin/docs?domain=${encodeURIComponent(domain)}&q=${encodeURIComponent(q)}&status=${encodeURIComponent(status)}&page=${finFilePage}&page_size=${pageSize}`).then(r=>r.json());
+  const total = d.total || 0;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  if(finFilePage > totalPages){ finFilePage = totalPages; return refreshFinFiles(); }
+  resetCheckAll("finFCheck");
+  document.getElementById("fileSourceHint").textContent = `新领域归档：共 ${total} 条`;
+  const rows = d.rows || [];
+  document.getElementById("finFTbody").innerHTML = rows.length ? rows.map(r=>`
+    <tr>
+      <td class="check"><input type="checkbox" class="finFCheck" value="${escapeHtml(r.doc_uid)}" onchange="syncCheckAll('finFCheck')"></td>
+      <td class="col-title">${escapeHtml(r.title)}</td>
+      <td style="font-size:12px">${escapeHtml(r.doc_no||"—")}</td>
+      <td class="col-wide" style="font-size:12px">${escapeHtml(r.issuer||"—")}</td>
+      <td style="font-size:12px">${escapeHtml(r.pub_date||"—")}</td>
+      <td>${r.status==="done"?'<span style="color:var(--success)">已下载</span>':'<span style="color:var(--danger)" title="'+escapeHtml(r.err||"")+'">失败</span>'}</td>
+      <td class="col-free">
+        <div style="display:flex;gap:6px;white-space:nowrap">
+          ${r.main_file?`<button class="btn btn-secondary btn-sm" onclick="openFinLocal('${r.domain}','${escapeHtml(r.main_file)}',false)">打开</button>`:""}
+          ${r.pdf_file?`<button class="btn btn-secondary btn-sm" onclick="openFinLocal('${r.domain}','${escapeHtml(r.pdf_file)}',false)">PDF</button>`:""}
+          ${r.main_file?`<button class="btn btn-secondary btn-sm" onclick="openFinLocal('${r.domain}','${escapeHtml(r.main_file)}',true)">目录</button>`:""}
+          <button class="btn btn-danger btn-sm" onclick="deleteFinDocs(['${escapeHtml(r.doc_uid)}'])">删除</button>
+        </div>
+      </td>
+    </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--text-faint)">暂无记录</td></tr>`;
+  document.getElementById("finFPgInfo").textContent = `第 ${finFilePage} / ${totalPages} 页 · 每页 ${pageSize} 条 · 共 ${total} 条`;
+  const pg = document.getElementById("finFPgBtns"); pg.innerHTML="";
+  const addBtn = (txt, p, dis, act) => {
+    const b = document.createElement("button");
+    b.className = "pg-btn" + (act ? " active" : "");
+    b.textContent = txt; b.disabled = !!dis;
+    b.onclick = () => { finFilePage = p; refreshFinFiles(); };
+    pg.appendChild(b);
+  };
+  addBtn("上一页", Math.max(1, finFilePage-1), finFilePage<=1);
+  for(let p=Math.max(1, finFilePage-2); p<=Math.min(totalPages, finFilePage+2); p++) addBtn(String(p), p, false, p===finFilePage);
+  addBtn("下一页", Math.min(totalPages, finFilePage+1), finFilePage>=totalPages);
+}
+async function deleteFinDocs(doc_uids){
+  if(!doc_uids.length) return;
+  if(!(await uiConfirm({title:"删除文件与记录", msg:`确认删除这 ${doc_uids.length} 条记录及对应的本地文件？\n删除后可在对应板块重新按新分类下载。`, okText:"确认删除", danger:true}))) return;
+  const d = await fetch("/api/fin/docs/delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({doc_uids})}).then(r=>r.json());
+  if(d.ok){ toast(`已删除 ${d.deleted_count} 条记录（清理本地文件 ${d.removed_files} 个）`,"success"); refreshFinFiles(); }
+  else toast(d.msg||"删除失败","error");
+}
+function deleteSelectedFinDocs(){
+  const uids = [...document.querySelectorAll(".finFCheck:checked")].map(x=>x.value).filter(Boolean);
+  if(!uids.length) return toast("请先勾选要删除的文件记录","warning");
+  deleteFinDocs(uids);
+}
+async function openFinLocal(domain, main_file, reveal){
+  const d = await fetch("/api/fin/open_local",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({domain,main_file,reveal})}).then(r=>r.json());
+  if(!d.ok) toast(d.msg||"无法打开","error");
+}
+function openQuickSave(){
+  const m=document.getElementById("quickSaveModal");
+  m.style.display="flex";
+  setTimeout(()=>document.getElementById("qsUrlInput").focus(), 50);
+}
+function closeQuickSave(){
+  document.getElementById("quickSaveModal").style.display="none";
+}
+async function runQuickSave(){
+  const url=document.getElementById("qsUrlInput").value.trim();
+  const export_pdf=document.getElementById("qsExportPdf").checked;
+  if(!url) return toast("请先粘贴网址","warning");
+  const btn=document.getElementById("qsSubmitBtn");
+  const box=document.getElementById("qsResult");
+  btn.disabled=true; btn.textContent="正在抽取与导出...";
+  box.style.display="none";
+  try{
+    const d=await fetch("/api/fin/quick_save",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url,export_pdf})}).then(r=>r.json());
+    if(!d.ok){
+      toast(d.msg||"保存失败","error");
+      box.style.display="";
+      box.innerHTML=`<span style="color:var(--danger)">❌ ${escapeHtml(d.msg||"保存失败")}</span>`;
+      return;
+    }
+    toast("保存成功！","success");
+    box.style.display="";
+    box.innerHTML=`
+      <div style="font-weight:600;color:var(--success);margin-bottom:4px">✅ 已保存（${d.size_kb} KB）</div>
+      <div><b>标题：</b>${escapeHtml(d.title||"—")}</div>
+      <div><b>机构 / 文号 / 日期：</b>${escapeHtml(d.issuer||"—")} · ${escapeHtml(d.doc_no||"—")} · ${escapeHtml(d.pub_date||"—")}</div>
+      <div><b>主文件：</b><code>${escapeHtml(d.main_file)}</code></div>
+      ${d.pdf_file?`<div><b>A4 PDF：</b><code>${escapeHtml(d.pdf_file)}</code></div>`:""}
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm" onclick="openFinLocal('${d.domain}','${escapeHtml(d.main_file)}',false)">打开 Markdown</button>
+        ${d.pdf_file?`<button class="btn btn-primary btn-sm" onclick="openFinLocal('${d.domain}','${escapeHtml(d.pdf_file)}',false)">打开 A4 PDF</button>`:""}
+        <button class="btn btn-secondary btn-sm" onclick="openFinLocal('${d.domain}','${escapeHtml(d.main_file)}',true)">打开所在文件夹</button>
+      </div>
+    `;
+    if(currentTab==="files" && fileSource==="fin") refreshFinFiles();
+  }catch(e){
+    toast("请求出错: "+e.message,"error");
+  }finally{
+    btn.disabled=false; btn.textContent="立即抽取保存";
+  }
+}
+
+/* ===== 列表超出省略与全局 Ant Design Tooltip ===== */
+(function initAntTableTooltips(){
+  const tip = document.getElementById("antTooltip");
+  if(!tip) return;
+  let activeEl = null;
+  function findTipTarget(node){
+    if(!node || !node.closest) return null;
+    const cell = node.closest("table.data td, table.data th");
+    if(!cell || cell.hasAttribute("colspan") || cell.classList.contains("check") || cell.classList.contains("col-free")) return null;
+    const cand = node.closest(".err-reason, .td-ellip, td > a, td > span[title], td > span[data-native-title]") || cell;
+    const rawTitle = cand.getAttribute("title");
+    if(rawTitle && !cand.getAttribute("data-native-title")){
+      cand.setAttribute("data-native-title", rawTitle);
+      cand.removeAttribute("title");
+    }
+    const cellTitle = cell.getAttribute("title");
+    if(cellTitle && !cell.getAttribute("data-native-title")){
+      cell.setAttribute("data-native-title", cellTitle);
+      cell.removeAttribute("title");
+    }
+    const isOverflow = cand.scrollWidth > cand.clientWidth + 1 || cell.scrollWidth > cell.clientWidth + 1;
+    const extra = cand.getAttribute("data-tooltip") || cand.getAttribute("data-native-title") || cell.getAttribute("data-tooltip") || cell.getAttribute("data-native-title");
+    if(!isOverflow && !extra) return null;
+    const txt = (extra || (cand === cell ? cell.textContent : cand.textContent) || "").trim();
+    if(!txt) return null;
+    return { el: cand, text: txt };
+  }
+  function showTip(el, text){
+    tip.textContent = text;
+    tip.classList.add("show");
+    const r = el.getBoundingClientRect();
+    const tr = tip.getBoundingClientRect();
+    let left = r.left + r.width / 2 - tr.width / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - tr.width - 8));
+    let top = r.top - tr.height - 8;
+    if(top < 8) top = r.bottom + 8;
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+  }
+  function hideTip(){
+    activeEl = null;
+    tip.classList.remove("show");
+  }
+  document.addEventListener("mouseover", e => {
+    const found = findTipTarget(e.target);
+    if(!found){ hideTip(); return; }
+    activeEl = found.el;
+    showTip(found.el, found.text);
+  });
+  document.addEventListener("mouseout", e => {
+    if(activeEl && (!e.relatedTarget || !activeEl.contains(e.relatedTarget))) hideTip();
+  });
+  document.addEventListener("scroll", hideTip, true);
+})();
 </script>
 </body>
 </html>

@@ -14,6 +14,8 @@ from Crypto.Cipher import DES3
 from flask import Flask, request, jsonify, send_from_directory, abort
 
 from zhiku_dl import laws as flk
+from zhiku_dl.core.fin_db import init_fin_db
+from zhiku_dl.routes.fin_api import fin_bp, init_fin_routes
 
 app = Flask(__name__)
 PKG_DIR = Path(__file__).parent.resolve()
@@ -58,6 +60,10 @@ def _default_settings():
     return {
         "download_dir": "~/智库快下/诉讼案例",
         "laws_download_dir": "~/智库快下/法律法规",
+        "cninfo_download_dir": "~/智库快下/上市公司公告",
+        "standards_download_dir": "~/智库快下/财会与评估准则政策",
+        "regulators_download_dir": "~/智库快下/监管规则与交易所公告",
+        "patents_download_dir": "~/智库快下/专利与知识产权",
         "db_path": "~/.zhiku-dl/zhiku.db",
         "config_path": "~/.zhiku-dl/config.json",
         "auto_create_dir": True,
@@ -136,14 +142,18 @@ def get_settings():
         else:
             s[k] = v
     # 路径规范化（严禁把代码目录或其子目录当作下载目录；统一以跨平台 ~/... 展示与存储）
-    dl_p = Path(s["download_dir"]).expanduser()
-    if _is_project_path(dl_p):
-        dl_p = Path(defaults["download_dir"]).expanduser()
-    laws_p = Path(s["laws_download_dir"]).expanduser()
-    if _is_project_path(laws_p):
-        laws_p = Path(defaults["laws_download_dir"]).expanduser()
-    s["download_dir"] = _to_portable_path(dl_p)
-    s["laws_download_dir"] = _to_portable_path(laws_p)
+    for key in (
+        "download_dir",
+        "laws_download_dir",
+        "cninfo_download_dir",
+        "standards_download_dir",
+        "regulators_download_dir",
+        "patents_download_dir",
+    ):
+        p = Path(s[key]).expanduser()
+        if _is_project_path(p):
+            p = Path(defaults[key]).expanduser()
+        s[key] = _to_portable_path(p)
     s["db_path"] = _to_portable_path(Path(s["db_path"]).expanduser())
     s["config_path"] = _to_portable_path(Path(s["config_path"]).expanduser())
     return s
@@ -156,12 +166,32 @@ def save_settings(s):
 _SETT = get_settings()
 DOWNLOAD_DIR = Path(_SETT["download_dir"]).expanduser()
 LAWS_DOWNLOAD_DIR = Path(_SETT["laws_download_dir"]).expanduser()
+CNINFO_DOWNLOAD_DIR = Path(_SETT["cninfo_download_dir"]).expanduser()
+STANDARDS_DOWNLOAD_DIR = Path(_SETT["standards_download_dir"]).expanduser()
+REGULATORS_DOWNLOAD_DIR = Path(_SETT["regulators_download_dir"]).expanduser()
+PATENTS_DOWNLOAD_DIR = Path(_SETT["patents_download_dir"]).expanduser()
 DB_PATH = Path(_SETT["db_path"]).expanduser()
 CONFIG_PATH = Path(_SETT["config_path"]).expanduser()
-DOWNLOAD_DIR.mkdir(parents=True, exist_ok=_SETT.get("auto_create_dir", True))
-LAWS_DOWNLOAD_DIR.mkdir(parents=True, exist_ok=_SETT.get("auto_create_dir", True))
+for _d in (
+    DOWNLOAD_DIR,
+    LAWS_DOWNLOAD_DIR,
+    CNINFO_DOWNLOAD_DIR,
+    STANDARDS_DOWNLOAD_DIR,
+    REGULATORS_DOWNLOAD_DIR,
+    PATENTS_DOWNLOAD_DIR,
+):
+    _d.mkdir(parents=True, exist_ok=_SETT.get("auto_create_dir", True))
 Path(DB_PATH).parent.mkdir(parents=True, exist_ok=True)
 Path(CONFIG_PATH).parent.mkdir(parents=True, exist_ok=True)
+
+
+def get_fin_dirs() -> dict[str, Path]:
+    return {
+        "cninfo": CNINFO_DOWNLOAD_DIR,
+        "standards": STANDARDS_DOWNLOAD_DIR,
+        "regulators": REGULATORS_DOWNLOAD_DIR,
+        "patents": PATENTS_DOWNLOAD_DIR,
+    }
 
 # ============ SQLite ============
 SCHEMA = """
@@ -199,6 +229,7 @@ def db_init():
     with db() as c:
         c.executescript(SCHEMA)
         c.executescript(flk.LAWS_SCHEMA)
+        init_fin_db(c)
         cols = {r["name"] for r in c.execute("PRAGMA table_info(docs)").fetchall()}
         if "err" not in cols:
             c.execute("ALTER TABLE docs ADD COLUMN err TEXT")
@@ -218,6 +249,9 @@ def db_init():
                          r.get("date"), r.get("keyword","supreme"), r.get("file",""),
                          0, "done", r.get("ts", ""))
                     )
+
+init_fin_routes(db_fn=db, dirs_fn=get_fin_dirs)
+app.register_blueprint(fin_bp)
 
 # ============ 全局状态与任务队列 ============
 status = {
@@ -1589,6 +1623,10 @@ def api_settings_get():
     s["settings_file"] = _to_portable_path(SETTINGS_FILE)
     s["current_download_dir"] = _to_portable_path(DOWNLOAD_DIR)
     s["current_laws_download_dir"] = _to_portable_path(LAWS_DOWNLOAD_DIR)
+    s["current_cninfo_download_dir"] = _to_portable_path(CNINFO_DOWNLOAD_DIR)
+    s["current_standards_download_dir"] = _to_portable_path(STANDARDS_DOWNLOAD_DIR)
+    s["current_regulators_download_dir"] = _to_portable_path(REGULATORS_DOWNLOAD_DIR)
+    s["current_patents_download_dir"] = _to_portable_path(PATENTS_DOWNLOAD_DIR)
     s["current_db_path"] = _to_portable_path(DB_PATH)
     s["current_config_path"] = _to_portable_path(CONFIG_PATH)
     return jsonify(s)
@@ -1596,7 +1634,7 @@ def api_settings_get():
 @app.route("/api/settings", methods=["POST"])
 def api_settings_put():
     """更新设置并立即生效。"""
-    global DOWNLOAD_DIR, LAWS_DOWNLOAD_DIR, DB_PATH, CONFIG_PATH
+    global DOWNLOAD_DIR, LAWS_DOWNLOAD_DIR, CNINFO_DOWNLOAD_DIR, STANDARDS_DOWNLOAD_DIR, REGULATORS_DOWNLOAD_DIR, PATENTS_DOWNLOAD_DIR, DB_PATH, CONFIG_PATH
     if status.get("running") or law_mgr.get_status().get("running"):
         return jsonify({"ok": False, "msg": "下载任务正在运行，请先停止任务再修改路径"})
 
@@ -1606,7 +1644,17 @@ def api_settings_put():
 
     # 合并新值（空字符串回退到默认家目录路径）
     merged = {**old}
-    for k in ["download_dir", "laws_download_dir", "db_path", "config_path", "auto_create_dir"]:
+    for k in [
+        "download_dir",
+        "laws_download_dir",
+        "cninfo_download_dir",
+        "standards_download_dir",
+        "regulators_download_dir",
+        "patents_download_dir",
+        "db_path",
+        "config_path",
+        "auto_create_dir",
+    ]:
         if k in body:
             val = body[k]
             if isinstance(val, str) and not val.strip():
@@ -1618,19 +1666,23 @@ def api_settings_put():
     try:
         dl = Path(merged["download_dir"]).expanduser()
         laws_dl = Path(merged["laws_download_dir"]).expanduser()
+        cninfo_dl = Path(merged["cninfo_download_dir"]).expanduser()
+        std_dl = Path(merged["standards_download_dir"]).expanduser()
+        reg_dl = Path(merged["regulators_download_dir"]).expanduser()
+        pat_dl = Path(merged["patents_download_dir"]).expanduser()
         dbp = Path(merged["db_path"]).expanduser()
         cfgp = Path(merged["config_path"]).expanduser()
     except Exception as e:
         return jsonify({"ok": False, "msg": f"路径无效: {e}"})
 
-    if _is_project_path(dl) or _is_project_path(laws_dl):
+    if any(_is_project_path(p) for p in (dl, laws_dl, cninfo_dl, std_dl, reg_dl, pat_dl)):
         return jsonify({"ok": False, "msg": "下载目录不能位于代码仓库目录内，请选择独立文件夹（如 ~/智库快下/诉讼案例）"})
 
     # 自动创建目录
     try:
         if merged.get("auto_create_dir", True):
-            dl.mkdir(parents=True, exist_ok=True)
-            laws_dl.mkdir(parents=True, exist_ok=True)
+            for p in (dl, laws_dl, cninfo_dl, std_dl, reg_dl, pat_dl):
+                p.mkdir(parents=True, exist_ok=True)
         dbp.parent.mkdir(parents=True, exist_ok=True)
         cfgp.parent.mkdir(parents=True, exist_ok=True)
     except Exception as e:
@@ -1638,6 +1690,10 @@ def api_settings_put():
 
     merged["download_dir"] = _to_portable_path(dl)
     merged["laws_download_dir"] = _to_portable_path(laws_dl)
+    merged["cninfo_download_dir"] = _to_portable_path(cninfo_dl)
+    merged["standards_download_dir"] = _to_portable_path(std_dl)
+    merged["regulators_download_dir"] = _to_portable_path(reg_dl)
+    merged["patents_download_dir"] = _to_portable_path(pat_dl)
     merged["db_path"] = _to_portable_path(dbp)
     merged["config_path"] = _to_portable_path(cfgp)
 
@@ -1657,6 +1713,10 @@ def api_settings_put():
 
     DOWNLOAD_DIR = dl
     LAWS_DOWNLOAD_DIR = laws_dl
+    CNINFO_DOWNLOAD_DIR = cninfo_dl
+    STANDARDS_DOWNLOAD_DIR = std_dl
+    REGULATORS_DOWNLOAD_DIR = reg_dl
+    PATENTS_DOWNLOAD_DIR = pat_dl
     DB_PATH = dbp
     CONFIG_PATH = cfgp
     db_init()
@@ -1947,6 +2007,8 @@ def main(argv=None):
         def graceful(signum, frame):
             stop_event.set()
             law_mgr.stop()
+            from zhiku_dl.core.task_engine import fin_task_mgr
+            fin_task_mgr.stop()
             print("\n🛑 正在安全退出...")
             time.sleep(0.3)
             os._exit(0)
@@ -1986,12 +2048,12 @@ def main(argv=None):
     class _QuietPollFilter(logging.Filter):
         def filter(self, record):
             msg = record.getMessage()
-            return not any(p in msg for p in ("/api/status ", "/api/speed ", "/api/db_overview ", "/api/laws/status "))
+            return not any(p in msg for p in ("/api/status ", "/api/speed ", "/api/db_overview ", "/api/laws/status ", "/api/fin/status "))
     logging.getLogger("werkzeug").addFilter(_QuietPollFilter())
 
     run_kwargs = dict(host="0.0.0.0", port=port, debug=False, use_reloader=use_reload)
     if use_reload:
-        run_kwargs["reloader_type"] = "watchdog"
+        run_kwargs["reloader_type"] = "stat"
     app.run(**run_kwargs)
 
 if __name__ == "__main__":

@@ -1,0 +1,142 @@
+{
+  "standards": {
+    "mof_kjs_standards": {
+      "source": "mof_kjs",
+      "issuer": "财政部会计司",
+      "label": "企业会计准则与解释（准则专题过滤）",
+      "base_url": "https://kjs.mof.gov.cn/zhengcefabu/",
+      "default_keyword": "准则",
+      "pack": "qykjzz"
+    },
+    "mof_kjs_policy": {
+      "source": "mof_kjs",
+      "issuer": "财政部会计司",
+      "label": "会计司政策发布（全部财会制度）",
+      "base_url": "https://kjs.mof.gov.cn/zhengcefabu/",
+      "pack": "qykjzz"
+    },
+    "mof_kjs_jiedu": {
+      "source": "mof_kjs",
+      "issuer": "财政部会计司",
+      "label": "会计司政策解读与实施指引",
+      "base_url": "https://kjs.mof.gov.cn/zhengcejiedu/",
+      "pack": "qykjzz_qa"
+    },
+    "mof_kjs_notice": {
+      "source": "mof_kjs",
+      "issuer": "财政部会计司",
+      "label": "会计司工作通知与征求意见",
+      "base_url": "https://kjs.mof.gov.cn/gongzuotongzhi/",
+      "pack": "qykjzz_qa"
+    },
+    "mof_main_policy": {
+      "source": "mof_policy",
+      "issuer": "财政部",
+      "label": "财政部官网政策发布",
+      "base_url": "https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/",
+      "pack": ""
+    },
+    "cas_rules": {
+      "source": "cas",
+      "issuer": "中国资产评估协会",
+      "label": "资产评估准则与行业法规",
+      "base_url": "https://www.cas.org.cn/fgzd/",
+      "pack": "cas_all"
+    }
+  },
+  "csrc": {
+    "csrc_notice": {
+      "label": "证监会公告",
+      "channel_id": "625a2f95cc104c1d8b646f98d9f87470"
+    },
+    "csrc_guidance": {
+      "label": "政策解读与监管问答",
+      "channel_id": "a1a078ee0bc54721ab6b148884c784a8"
+    },
+    "csrc_punish": {
+      "label": "行政处罚决定",
+      "channel_id": "17d5ff2fe43e488dba825807ae40d63f"
+    },
+    "csrc_ban": {
+      "label": "市场禁入决定",
+      "channel_id": "3795869930ca4b70bf55469270a6e641"
+    },
+    "csrc_stats": {
+      "label": "统计信息与发布",
+      "channel_id": "ca108d846f8242a09da15d03959e6d2f"
+    }
+  },
+  "exchanges": {
+    "sse_rules": {
+      "exchange": "sse",
+      "issuer": "上交所",
+      "label": "业务指南与规则",
+      "url": "https://www.sse.com.cn/lawandrules/guide2025/latest/"
+    },
+    "sse_notice": {
+      "exchange": "sse",
+      "issuer": "上交所",
+      "label": "本所例行公告",
+      "url": "https://www.sse.com.cn/disclosure/announcement/general/"
+    },
+    "sse_supervision": {
+      "exchange": "sse",
+      "issuer": "上交所",
+      "label": "监管动态",
+      "url": "https://www.sse.com.cn/disclosure/credibility/supervision/dynamic/"
+    },
+    "szse_rules": {
+      "exchange": "szse",
+      "issuer": "深交所",
+      "label": "业务规则与指南",
+      "channel_code": "lawrules"
+    },
+    "szse_supervision": {
+      "exchange": "szse",
+      "issuer": "深交所",
+      "label": "监管动态与措施",
+      "channel_code": "supervision"
+    },
+    "szse_notice": {
+      "exchange": "szse",
+      "issuer": "深交所",
+      "label": "本所新闻与重要公告",
+      "channel_code": "aboutus"
+    },
+    "bse_supervision": {
+      "exchange": "bse",
+      "issuer": "北交所",
+      "label": "自律监管措施",
+      "type": "bse_supervision"
+    },
+    "bse_notice": {
+      "exchange": "bse",
+      "issuer": "北交所",
+      "label": "市场重要公告",
+      "type": "bse_notice"
+    }
+  },
+  "cnipa_policy": {
+    "cnipa_gonggao": {
+      "issuer": "国家知识产权局",
+      "label": "国知局公告公报",
+      "column_id": "74",
+      "unit_id": "17035",
+      "pack": "cnipa_guides"
+    },
+    "cnipa_jiedu": {
+      "issuer": "国家知识产权局",
+      "label": "政策解读与审查动态",
+      "column_id": "66",
+      "unit_id": "669",
+      "pack": "cnipa_guides"
+    },
+    "cnipa_zhengce": {
+      "issuer": "国家知识产权局",
+      "label": "国知局要闻与工作发布",
+      "column_id": "53",
+      "unit_id": "669",
+      "pack": "cnipa_guides"
+    }
+  }
+}

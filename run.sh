@@ -83,7 +83,7 @@ if UV_BIN="$(find_uv)"; then
   sync_with_uv "$UV_BIN"
   echo "🚀 正在启动 智库快下（启动后会自动打开浏览器）..."
   echo ""
-  exec "$UV_BIN" run zhiku-dl "$@"
+  exec "$UV_BIN" run zhiku-dl --reload "$@"
 fi
 
 PY_BIN=""
@@ -92,7 +92,7 @@ if PY_BIN="$(find_python310)"; then
   sync_with_pip "$PY_BIN"
   echo "🚀 正在启动 智库快下（启动后会自动打开浏览器）..."
   echo ""
-  exec .venv/bin/zhiku-dl "$@"
+  exec .venv/bin/zhiku-dl --reload "$@"
 fi
 
 echo "⚠️ 当前电脑尚未安装 Python 3.10+ 或 uv 环境管理器。"
@@ -104,7 +104,7 @@ if command -v curl >/dev/null 2>&1; then
       sync_with_uv "$UV_BIN"
       echo "🚀 正在启动 智库快下（启动后会自动打开浏览器）..."
       echo ""
-      exec "$UV_BIN" run zhiku-dl "$@"
+      exec "$UV_BIN" run zhiku-dl --reload "$@"
     fi
   fi
 fi
